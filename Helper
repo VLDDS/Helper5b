@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="uk" class="focus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квадрат і куб числа — 5-Б</title>
+<meta name="claude:search" content="Інтерактивний навчальний сайт з математики для 5 класу на тему «Квадрат і куб числа»: що таке a² і a³, таблиця квадратів і кубів, порівняння виразів і порядок дій. Учень складає квадрат з клітинок і куб з кубиків, зважує вирази на терезах, сам розставляє порядок дій, розв’язує завдання з підказками, тренується на генераторі задач і проходить тест самоперевірки. Сторінка в стилі зошита в клітинку з помічником-кубиком, пам’яткою з формулами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf4,#0f1729);--grid:light-dark(rgba(47,127,216,.11),rgba(130,170,240,.07));
+--ink:light-dark(#1c2541,#e8edf9);--mut:light-dark(#566079,#a9b4cc);
+--card:light-dark(#ffffff,#18223a);--line:light-dark(#dde2ec,#2d3a5a);
+--band:light-dark(#2f7fd8,#173669);--blue:light-dark(#2f7fd8,#6aa8f0);
+--soft:light-dark(#eaf2fc,#1c2a48);--yel:#f6b40e;--red:#ef5b3b;
+--ok:light-dark(#157a52,#4fd39a);--okbg:light-dark(#e4f5ec,#123527);
+--bad:light-dark(#b9341c,#ff8f76);--badbg:light-dark(#fdebe6,#3a1d18);
+--hint:light-dark(#fff4d1,#2e2914);--hintln:light-dark(#f0d47a,#6b5a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+h1,h2,h3{font-family:Rubik,Nunito,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em;overflow-wrap:break-word;hyphens:auto}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(22px,2.6vw,28px);margin-top:1.4em}h3{font-size:19px}
+p{margin:0 0 .9em}a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:30;background:var(--band);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:700 18px Rubik,sans-serif;flex:none}
+.brand svg{width:34px;height:34px}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 0}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#fff;text-decoration:none;padding:8px 13px;border-radius:10px;font-weight:700;font-size:15px;white-space:nowrap;min-height:40px;display:flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.15)}.nav a.cur{background:#fff;color:#1c2541}
+.view{display:none}.view.on{display:block}
+.focus .geo{display:none!important}html:not(.focus) .fo{display:none!important}
+.focus .stairs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.expr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font:700 clamp(26px,4.4vw,38px) Rubik,Nunito,sans-serif;padding:42px 10px 18px;background:var(--soft);border-radius:14px;margin:12px 0}
+.tok{position:relative;padding:0 2px}
+button.tok{font:inherit;color:var(--ink);background:var(--card);border:2px dashed var(--blue);border-radius:10px;min-width:48px;min-height:54px;padding:0 8px;cursor:pointer}
+button.tok:hover{background:var(--hint)}button.tok.done{border-style:solid;border-color:var(--ok);background:var(--okbg);cursor:default}
+button.tok.glow{box-shadow:0 0 0 5px var(--yel)}button.tok.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tok .num{position:absolute;top:-32px;left:50%;transform:translateX(-50%);font:800 21px Nunito,sans-serif;color:var(--red)}
+.ordlog{margin:8px 0 12px;padding-left:1.5em;font-weight:700}
+.sel2{display:grid;grid-template-columns:7.5em 5.5em minmax(0,1fr);gap:8px;align-items:center;font-weight:700}
+select,input[type=number]{font:700 17px Nunito,sans-serif;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;width:100%}
+.fc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fc .q{font:800 32px Rubik,Nunito,sans-serif;min-width:3.6em}.fc input{max-width:150px}
+.t38 th,.t38 td{text-align:center;padding:8px 6px;cursor:pointer;font-variant-numeric:tabular-nums}.t38 td:hover,.t38 th[data-a]:hover{background:var(--soft)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(22px,3.5vw,44px) max(4vw,16px) 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+.btn{font:700 16px Nunito,sans-serif;min-height:44px;padding:9px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:var(--blue)}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input[type=text],input:not([type]){font:700 18px Nunito,sans-serif;min-height:46px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+input:focus{border-color:var(--blue);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lead{font-size:19px;color:var(--mut);max-width:60ch}
+.who{display:flex;gap:10px;max-width:440px;margin-top:18px}.who input{flex:1}
+.prog{margin-top:14px;font-weight:700;color:var(--mut)}
+.buddy{position:relative;display:flex;flex-direction:column;align-items:center}
+.bubble{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:14px 18px;font-weight:700;font-size:18px;position:relative;max-width:340px;margin-bottom:14px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-12px;width:20px;height:20px;background:var(--card);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.buddy .masc{width:min(240px,60vw);height:auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stairs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:end;margin-top:36px}
+.blk{--c:var(--yel);--d:#c88f00;display:flex;flex-direction:column;gap:6px;padding:14px 12px 16px;border-radius:14px;background:var(--c);color:#1c2541;text-decoration:none;border-bottom:9px solid var(--d);min-height:150px;transition:transform .15s}
+.blk:hover{transform:translateY(-4px)}
+.blk .n{font:800 30px Rubik,sans-serif;line-height:1}.blk b{font-size:16px;line-height:1.25}.blk .st{margin-top:auto;font-size:18px;letter-spacing:2px}
+.c-b{--c:#5a9ae6;--d:#2b66b0}.c-r{--c:#f27a5e;--d:#c24a2e}.c-g{--c:#6cc79b;--d:#2f8f62}
+.stairs .blk{min-height:calc(122px + var(--i,1) * 30px)}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+.extra .card h3{margin-bottom:.3em}.extra .card p{color:var(--mut);margin:0 0 12px}
+/* lesson */
+.lhead{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.lnum{flex:none;width:64px;height:64px;border-radius:16px;background:var(--yel);color:#1c2541;font:800 34px Rubik,sans-serif;display:grid;place-items:center;border-bottom:7px solid #c88f00}
+.kick{margin:0 0 4px;color:var(--mut);font-weight:700}
+.goal{color:var(--mut);margin:0;font-size:18px}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.stage{grid-column:2;grid-row:1;position:sticky;top:76px}
+.txt{grid-column:1;grid-row:1}
+.fig{position:relative;min-height:340px;border-radius:14px;background:var(--soft)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.fig>svg:active{cursor:grabbing}
+.fig .tipc{position:absolute;left:10px;bottom:8px;font-size:13px;color:var(--mut);pointer-events:none}
+.ctrl{margin-top:14px;display:grid;gap:10px}
+.sl{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;font-weight:700}
+.sl output{font:800 20px Rubik,sans-serif;text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
+.info{background:var(--soft);border-radius:12px;padding:12px 14px;font-weight:600;margin-top:12px}
+.info b{font-family:Rubik,sans-serif}
+.rule{background:var(--soft);border-radius:16px;padding:16px 20px;margin:14px 0 18px}
+.rule .f{font:700 clamp(24px,3vw,32px) Rubik,sans-serif;letter-spacing:.5px}
+.rule .s{color:var(--mut);font-size:15px}
+.pill{display:inline-block;padding:1px 9px;border-radius:8px;font-weight:800;color:#1c2541}
+.p-y{background:#ffd864}.p-b{background:#9cc4f2}.p-r{background:#f8a690}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.cnt b{display:block;font:800 34px Rubik,sans-serif;line-height:1.1}
+.cnt span{color:var(--mut);font-weight:700;font-size:15px}
+ul.clean{padding-left:1.2em;margin:0 0 1em}ul.clean li{margin-bottom:.4em}
+.warn{background:var(--badbg);border-radius:14px;padding:12px 16px;margin:14px 0}
+.warn b{color:var(--bad)}
+.steps{list-style:none;padding:0;margin:10px 0;counter-reset:s}
+.steps li{counter-increment:s;padding:8px 0 8px 42px;position:relative;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;font:800 16px Rubik,sans-serif;display:grid;place-items:center}
+.steps li[hidden]{display:none}
+.ex{margin:18px 0}.ex .task{font-weight:700}
+.qbox{margin-top:12px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-weight:700;margin-bottom:10px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:13px;height:13px;border-radius:4px;background:var(--line);display:block}
+.dots i.c{background:var(--blue)}.dots i.g{background:var(--ok)}.dots i.y{background:var(--yel)}.dots i.r{background:var(--bad)}
+.qt{font-size:19px;font-weight:700;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.opt{font:700 17px Nunito,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--blue)}.opt.sel{border-color:var(--blue);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opts.nets .opt{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.opts.nets svg{width:100%;max-width:150px;height:auto}
+.ans{display:flex;align-items:center;gap:10px;max-width:340px;margin-bottom:14px}.unit{font:700 18px Rubik,sans-serif;white-space:nowrap}
+.qbtns{display:flex;flex-wrap:wrap;gap:10px}
+.hint{background:var(--hint);border:1px dashed var(--hintln);border-radius:12px;padding:10px 14px;margin-top:10px}
+.fb:empty{display:none}.fb{margin-top:12px;border-radius:12px;padding:12px 14px}
+.fb.ok{background:var(--okbg)}.fb.ok>b{color:var(--ok)}.fb.bad{background:var(--badbg)}.fb.bad>b{color:var(--bad)}.fb.note{background:var(--soft)}
+.sol{margin-top:6px}
+.res{text-align:center;padding:10px 0}.res .big{font:800 clamp(40px,7vw,64px) Rubik,sans-serif;line-height:1}
+.stars{font-size:38px;letter-spacing:6px;color:var(--yel)}
+.nets-game{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+.ng{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ng svg{width:100%;height:110px}.ng .row .btn{flex:1;padding:6px 8px;font-size:15px}
+.ng.good{border-color:var(--ok)}.ng.badc{border-color:var(--bad)}.ng .m{font-size:14px;min-height:1.2em}
+.netpick{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:10px}
+.netpick button{flex:none;width:76px;height:64px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;padding:4px}
+.netpick button.on{border-color:var(--blue);background:var(--soft)}.netpick svg{width:100%;height:100%}
+table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:Rubik,sans-serif;font-weight:700}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.cubetab tr{cursor:pointer}.cubetab tr:hover td{background:var(--soft)}
+.tr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chk label{display:flex;align-items:center;gap:6px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer;min-height:44px;background:var(--card)}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.stats b{display:block;font:800 28px Rubik,sans-serif}
+.stats span{font-size:14px;color:var(--mut);font-weight:700}
+.memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.memo .card h3{margin-bottom:.4em}.memo .f{font:700 22px Rubik,sans-serif;margin:4px 0}
+.doc{max-width:860px}.doc h2{border-top:2px solid var(--line);padding-top:.8em}
+.doc table{margin:10px 0 18px;font-size:16px}
+.scroll{overflow-x:auto}
+textarea.copy{width:100%;min-height:90px;font:16px Nunito,sans-serif;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--card);color:var(--ink);margin-top:10px}
+/* helper */
+.botbtn{position:fixed;right:18px;bottom:18px;z-index:40;width:78px;height:78px;border-radius:50%;border:3px solid var(--ink);background:var(--card);cursor:pointer;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.botbtn svg{width:100%;height:100%}
+.peek{position:fixed;right:106px;bottom:30px;z-index:40;max-width:300px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer}
+.peek::after{content:"";position:absolute;right:-9px;bottom:18px;width:14px;height:14px;background:var(--card);border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+.botp{position:fixed;right:18px;bottom:106px;z-index:41;width:min(390px,calc(100vw - 24px));max-height:min(600px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden}
+.botp[hidden],.peek[hidden]{display:none}
+.botp header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--band);color:#fff}
+.botp header svg{width:40px;height:40px}.botp header b{flex:1;font:700 18px Rubik,sans-serif}
+.botp header button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer}
+.log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:9px 13px;border-radius:14px;max-width:92%;font-size:15.5px}
+.msg.b{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.u{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chips button{font:700 14px Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 11px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--blue)}
+.botp form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.botp form input{font-size:16px;min-height:44px}
+@media(max-width:1000px){.stairs,.focus .stairs{grid-template-columns:repeat(3,minmax(0,1fr))}.stairs .blk{min-height:140px!important}.extra{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.lesson,.hero,.tr-top{grid-template-columns:minmax(0,1fr)}.stage{grid-column:1;grid-row:1;position:static}.txt{grid-row:2}.buddy{order:-1}.buddy .masc{width:150px}}
+@media(max-width:600px){.focus .stairs{grid-template-columns:repeat(2,minmax(0,1fr))}.sel2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sel2>span{grid-column:1/-1}body{font-size:16px}.lhead{gap:12px}.lnum{width:48px;height:48px;font-size:26px}.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}.cnt b{font-size:28px}.sl{grid-template-columns:6.5em minmax(0,1fr) 2em}.fig{min-height:290px}
+.peek{right:86px;bottom:14px;max-width:calc(100vw - 100px);font-size:14px;padding:8px 12px}.botbtn{width:66px;height:66px;right:12px;bottom:12px}.botp{right:12px;bottom:88px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){button.tok.shake{animation:none}.buddy .masc{animation:none}.blk{transition:none}}
+@media print{.top,.botbtn,.botp,.peek,.noprint{display:none!important}body{background:#fff;color:#000}.view{display:none!important}.view.on{display:block!important}.card{break-inside:avoid}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="topin">
+  <a class="brand" href="#home" aria-label="На головну"><span class="m-logo"></span>Кубики 5-Б</a>
+  <nav class="nav" aria-label="Розділи">
+   <a href="#home">Головна</a><a class="fo" href="#kv-1">1. Квадрат</a><a class="fo" href="#kv-2">2. Куб</a><a class="fo" href="#kv-3">3. Порівняння</a><a class="fo" href="#kv-4">4. Порядок дій</a><a class="geo" href="#urok-1">1. Куб</a><a class="geo" href="#urok-2">2. Розгортка</a><a class="geo" href="#urok-3">3. Об’єм</a><a class="geo" href="#urok-4">4. Поверхня</a><a class="geo" href="#urok-5">Куб числа</a><a href="#trenazher">Тренажер</a><a href="#test">Тест</a><a href="#pamyatka">Пам’ятка</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ГОЛОВНА -->
+<section class="view" id="home"><div class="wrap">
+ <div class="hero">
+  <div>
+   <h1><span class="geo">Куби, коробки й об’єм: надолужуємо разом</span><span class="fo">Квадрат і куб числа: надолужуємо разом</span></h1>
+   <p class="lead fo">Чотири короткі уроки за §18 підручника, тренажер і тест для 5-Б. Тут можна складати квадрати з клітинок і куби з кубиків, зважувати вирази на терезах і самому розставляти порядок дій. Якщо щось незрозуміло — тисни на Кубика в кутку: він підкаже.</p>
+   <p class="lead geo">П’ять коротких уроків, тренажер і тест для 5-Б. Тут можна крутити фігури, складати кубики з паперових розгорток і перевіряти себе. Якщо щось незрозуміло — тисни на Кубика в кутку: він підкаже.</p>
+   <p class="lead" style="font-size:16px">За підручником «Математика. 5 клас» (Н. Тарасенкова, І. Богатирьова та ін.)<span class="fo">, §18 «Квадрат і куб числа», с. 150–155</span>.</p>
+   <form class="who" id="whoF"><label class="sr" for="whoI">Твоє ім’я</label><input id="whoI" placeholder="Як тебе звати?" autocomplete="given-name" maxlength="40"><button class="btn pri">Почати</button></form>
+   <p class="prog" id="prog"></p>
+  </div>
+  <div class="buddy"><div class="bubble" id="hello">Привіт! Я Кубик. Ходімо сходинками — від першої до сьомої!</div><span class="m-big"></span></div>
+ </div>
+ <div class="stairs" aria-label="Карта уроків">
+  <a class="geo blk" href="#urok-1"><span class="n">1</span><b>Куб і паралелепіпед</b><span class="st" data-st="urok-1"></span></a>
+  <a class="geo blk c-b" href="#urok-2"><span class="n">2</span><b>Розгортка куба</b><span class="st" data-st="urok-2"></span></a>
+  <a class="geo blk c-r" href="#urok-3"><span class="n">3</span><b>Об’єм</b><span class="st" data-st="urok-3"></span></a>
+  <a class="geo blk" href="#urok-4"><span class="n">4</span><b>Площа поверхні</b><span class="st" data-st="urok-4"></span></a>
+  <a class="geo blk c-b" href="#urok-5"><span class="n">5</span><b>Куб числа</b><span class="st" data-st="urok-5"></span></a>
+  <a class="fo blk" href="#kv-1"><span class="n">1</span><b>Квадрат числа</b><span class="st" data-st="kv-1"></span></a>
+  <a class="fo blk c-b" href="#kv-2"><span class="n">2</span><b>Куб числа</b><span class="st" data-st="kv-2"></span></a>
+  <a class="fo blk c-r" href="#kv-3"><span class="n">3</span><b>Таблиця і порівняння</b><span class="st" data-st="kv-3"></span></a>
+  <a class="fo blk" href="#kv-4"><span class="n">4</span><b>Порядок дій</b><span class="st" data-st="kv-4"></span></a>
+  <a class="blk c-g" href="#trenazher"><span class="n">6</span><b>Тренажер</b><span class="st" id="stTr"></span></a>
+  <a class="blk c-r" href="#test"><span class="n">7</span><b>Тест самоперевірки</b><span class="st" id="stTest"></span></a>
+ </div>
+ <div class="extra">
+  <div class="card"><h3>Як проходити</h3><p>Кожен урок: прочитай пояснення, пограйся з фігурою, розв’яжи «Перевір себе». Підказки є в кожному завданні.</p></div>
+  <div class="card"><h3>Пам’ятка</h3><p>Усі формули на одній сторінці — зручно мати під рукою.</p><a class="btn" href="#pamyatka">Відкрити пам’ятку</a></div>
+ </div>
+</div></section>
+
+<!-- УРОК 1 -->
+<section class="view" id="urok-1"><div class="wrap">
+ <div class="lhead"><span class="lnum">1</span><div><p class="kick">Урок 1 · близько 15 хвилин</p><h1>Куб і прямокутний паралелепіпед</h1><p class="goal">Ти навчишся знаходити й рахувати грані, ребра й вершини.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <div class="fig"><svg id="boxSvg" tabindex="0" role="img" aria-label="Прямокутний паралелепіпед, який можна обертати"></svg><span class="tipc">Крути мишкою або пальцем</span></div>
+   <div class="row" style="margin-top:12px" role="group" aria-label="Що показати">
+    <button class="btn mode on" data-m="faces">Грані</button><button class="btn mode" data-m="edges">Ребра</button><button class="btn mode" data-m="verts">Вершини</button><button class="btn mode" data-m="dims">Виміри</button>
+   </div>
+   <div class="ctrl">
+    <label class="sl"><span>Довжина <i>a</i></span><input type="range" id="bA" min="1" max="6" value="4"><output>4</output></label>
+    <label class="sl"><span>Ширина <i>b</i></span><input type="range" id="bB" min="1" max="6" value="3"><output>3</output></label>
+    <label class="sl"><span>Висота <i>c</i></span><input type="range" id="bC" min="1" max="6" value="2"><output>2</output></label>
+    <div class="row"><button class="btn" id="mkCube">Зробити кубом</button><button class="btn" id="mkBox">Повернути коробку</button></div>
+   </div>
+   <div class="info" id="boxInfo"></div>
+  </div>
+  <div class="txt">
+   <p>Подивись довкола: коробка з-під соку, цеглина, шафа, підручник, акваріум. Усі вони мають форму <b>прямокутного паралелепіпеда</b>.</p>
+   <div class="cnt"><div><b>6</b><span>граней</span></div><div><b>12</b><span>ребер</span></div><div><b>8</b><span>вершин</span></div></div>
+   <ul class="clean">
+    <li><b>Грані</b> — це плоскі «стінки» фігури. Усі вони — прямокутники. Протилежні грані однакові.</li>
+    <li><b>Ребра</b> — відрізки, де зустрічаються дві грані. Рахуй так: 4 внизу, 4 вгорі і 4 «стоять».</li>
+    <li><b>Вершини</b> — точки, де сходяться три ребра (кутики): 4 внизу і 4 вгорі.</li>
+   </ul>
+   <h2>Виміри</h2>
+   <p>Довжина <i>a</i>, ширина <i>b</i> і висота <i>c</i> — це <b>виміри</b> паралелепіпеда. Ребер кожного виміру — по 4. Натисни «Ребра» на фігурі: ребра однакової довжини мають однаковий колір.</p>
+   <div class="rule"><div class="f">Куб: <i>a</i> = <i>b</i> = <i>c</i></div><div class="s">Куб — це прямокутний паралелепіпед, у якого всі виміри рівні. Усі 6 граней куба — рівні квадрати, усі 12 ребер рівні.</div></div>
+   <h2>Як креслять</h2>
+   <p>Ребра, яких не видно (вони ззаду), креслять <b>штриховою лінією</b> — як на фігурі. Вершини позначають буквами: <i>ABCDA</i>₁<i>B</i>₁<i>C</i>₁<i>D</i>₁. Натисни «Вершини», щоб побачити, де яка.</p>
+   <div class="warn"><b>Часта помилка:</b> плутати ребра і вершини. Вершина — точка (кутик), ребро — відрізок (край).</div>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-urok-1"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- УРОК 2 -->
+<section class="view" id="urok-2"><div class="wrap">
+ <div class="lhead"><span class="lnum" style="background:#5a9ae6;border-color:#2b66b0">2</span><div><p class="kick">Урок 2 · близько 15 хвилин</p><h1>Розгортка куба</h1><p class="goal">Ти навчишся відрізняти розгортки, з яких складеться куб, від тих, з яких не складеться.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <div class="fig"><svg id="foldSvg" tabindex="0" role="img" aria-label="Розгортка, яка складається в куб"></svg><span class="tipc">Крути мишкою або пальцем</span></div>
+   <div class="netpick" id="netPick" aria-label="Обери розгортку"></div>
+   <div class="ctrl">
+    <label class="sl"><span>Згинаємо</span><input type="range" id="foldR" min="0" max="100" value="0"><output>0%</output></label>
+    <div class="row"><button class="btn pri" id="foldBtn">Скласти</button><button class="btn" id="unfoldBtn">Розгорнути</button></div>
+   </div>
+   <div class="info" id="foldInfo"></div>
+  </div>
+  <div class="txt">
+   <p>Візьми картонну коробку й розріж її по кількох ребрах. Якщо розкласти її на столі, вийде плоска фігура — <b>розгортка</b>.</p>
+   <div class="rule"><div class="f">6 рівних квадратів</div><div class="s">Розгортка куба завжди складається з 6 квадратів — по одному на кожну грань. Різних розгорток куба рівно 11.</div></div>
+   <h3>Як зрозуміти, що з фігури не вийде куб</h3>
+   <ul class="clean">
+    <li>Є «товстий» квадрат 2×2 з чотирьох клітинок.</li>
+    <li>П’ять або шість квадратів стоять в один ряд.</li>
+    <li>Дві клітинки при згинанні лягають на одне й те саме місце.</li>
+   </ul>
+   <p><b>Порада:</b> обери квадрат-«дно» і подумки загинай інші квадрати вгору. Або обери розгортку на фігурі праворуч і натисни «Скласти».</p>
+   <h2>Гра: складеться чи ні?</h2>
+   <p>Подивись на кожну фігуру й вирішуй. Сумніваєшся — натисни «Перевір складанням».</p>
+   <div class="nets-game" id="netGame"></div>
+   <p class="info" id="ngScore" hidden></p>
+   <div class="warn"><b>Зроби руками:</b> намалюй розгортку «хрестик» на папері в клітинку (сторона квадрата — 4 клітинки), виріж і склей кубик.</div>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-urok-2"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- УРОК 3 -->
+<section class="view" id="urok-3"><div class="wrap">
+ <div class="lhead"><span class="lnum" style="background:#f27a5e;border-color:#c24a2e">3</span><div><p class="kick">Урок 3 · близько 20 хвилин</p><h1>Об’єм</h1><p class="goal">Ти навчишся знаходити об’єм прямокутного паралелепіпеда й куба та переводити одиниці об’єму.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <div class="fig"><svg id="volSvg" tabindex="0" role="img" aria-label="Паралелепіпед з одиничних кубиків"></svg><span class="tipc">Крути мишкою або пальцем</span></div>
+   <div class="ctrl">
+    <label class="sl"><span>Довжина <i>a</i></span><input type="range" id="vA" min="1" max="6" value="4"><output>4</output></label>
+    <label class="sl"><span>Ширина <i>b</i></span><input type="range" id="vB" min="1" max="6" value="3"><output>3</output></label>
+    <label class="sl"><span>Висота <i>c</i></span><input type="range" id="vC" min="1" max="6" value="2"><output>2</output></label>
+    <div class="row"><button class="btn pri" id="layBtn">Рахувати по шарах</button></div>
+   </div>
+   <div class="info" id="volInfo" aria-live="polite"></div>
+  </div>
+  <div class="txt">
+   <p><b>Об’єм</b> показує, скільки місця займає тіло. Його міряють маленькими кубиками. Кубик з ребром 1 см має об’єм <b>1 см³</b> (читаємо: «один кубічний сантиметр»).</p>
+   <p>Склади паралелепіпед з кубиків. В одному шарі — <i>a</i> · <i>b</i> кубиків. Таких шарів — <i>c</i>. Отже, усього кубиків <i>a</i> · <i>b</i> · <i>c</i>.</p>
+   <div class="rule"><div class="f">V = <i>a</i> · <i>b</i> · <i>c</i></div><div class="s">Об’єм прямокутного паралелепіпеда дорівнює добутку трьох його вимірів.</div></div>
+   <div class="rule"><div class="f">V = <i>a</i> · <i>a</i> · <i>a</i> = <i>a</i>³</div><div class="s">Об’єм куба з ребром <i>a</i>. Тому <i>a</i>³ і називають «<i>a</i> в кубі».</div></div>
+   <h2>Одиниці об’єму</h2>
+   <div class="scroll"><table>
+    <thead><tr><th>Одиниця</th><th>Скільки це</th><th>Приклад</th></tr></thead>
+    <tbody>
+     <tr><td>1 см³</td><td>кубик з ребром 1 см; 1 мл</td><td>кубик цукру</td></tr>
+     <tr><td>1 дм³</td><td>1000 см³ = <b>1 л</b></td><td>пакет молока</td></tr>
+     <tr><td>1 м³</td><td>1000 дм³ = 1000 л</td><td>велика коробка від холодильника</td></tr>
+    </tbody></table></div>
+   <p style="margin-top:10px">Чому 1000? Бо 1 дм = 10 см, і 1 дм³ = 10 · 10 · 10 = 1000 см³.</p>
+   <div class="warn"><b>Важливо:</b> перед множенням усі виміри мають бути в однакових одиницях. Не можна множити дециметри на сантиметри!</div>
+   <h2>Розв’язуємо разом</h2>
+   <div class="ex card"><p class="task">Пенал має довжину 20 см, ширину 8 см і висоту 3 см. Знайди його об’єм.</p>
+    <ol class="steps" data-steps>
+     <li>Що відомо: <i>a</i> = 20 см, <i>b</i> = 8 см, <i>c</i> = 3 см. Одиниці однакові.</li>
+     <li>Формула: V = <i>a</i> · <i>b</i> · <i>c</i>.</li>
+     <li>Підставляємо: V = 20 · 8 · 3.</li>
+     <li>Рахуємо: 20 · 8 = 160; 160 · 3 = 480.</li>
+     <li>Відповідь: <b>480 см³</b>.</li>
+    </ol><button class="btn stepbtn">Показати наступний крок</button></div>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-urok-3"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- УРОК 4 -->
+<section class="view" id="urok-4"><div class="wrap">
+ <div class="lhead"><span class="lnum">4</span><div><p class="kick">Урок 4 · близько 20 хвилин</p><h1>Площа поверхні й довжина ребер</h1><p class="goal">Ти навчишся рахувати, скільки паперу треба, щоб обклеїти коробку, і скільки дроту — щоб зробити її каркас.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <div class="fig"><svg id="surfSvg" role="img" aria-label="Розгортка прямокутного паралелепіпеда з площами граней"></svg></div>
+   <div class="ctrl">
+    <label class="sl"><span>Довжина <i>a</i></span><input type="range" id="sA" min="1" max="8" value="4"><output>4</output></label>
+    <label class="sl"><span>Ширина <i>b</i></span><input type="range" id="sB" min="1" max="8" value="3"><output>3</output></label>
+    <label class="sl"><span>Висота <i>c</i></span><input type="range" id="sC" min="1" max="8" value="2"><output>2</output></label>
+   </div>
+   <div class="info" id="surfInfo" aria-live="polite"></div>
+  </div>
+  <div class="txt">
+   <p><b>Площа поверхні</b> — це сума площ усіх шести граней. Уяви, що обклеюєш коробку кольоровим папером з усіх боків: скільки паперу знадобиться?</p>
+   <p>Граней шість, і вони розбиваються на три пари однакових:</p>
+   <ul class="clean">
+    <li><span class="pill p-y">верх і низ</span> — кожна має площу <i>a</i> · <i>b</i>;</li>
+    <li><span class="pill p-b">перед і зад</span> — кожна має площу <i>a</i> · <i>c</i>;</li>
+    <li><span class="pill p-r">ліва й права</span> — кожна має площу <i>b</i> · <i>c</i>.</li>
+   </ul>
+   <div class="rule"><div class="f">S = 2 · (<i>ab</i> + <i>bc</i> + <i>ac</i>)</div><div class="s">Площа поверхні прямокутного паралелепіпеда.</div></div>
+   <div class="rule"><div class="f">S = 6 · <i>a</i>²</div><div class="s">Площа поверхні куба: 6 однакових квадратів зі стороною <i>a</i>.</div></div>
+   <h2>Сума довжин ребер</h2>
+   <p>Щоб зробити каркас коробки з дроту, треба знати довжину всіх 12 ребер. Ребер кожного виміру — по 4.</p>
+   <div class="rule"><div class="f">L = 4 · (<i>a</i> + <i>b</i> + <i>c</i>) &nbsp;·&nbsp; куб: L = 12 · <i>a</i></div></div>
+   <h2>Не переплутай</h2>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Що шукаємо</th><th>Образ</th><th>Одиниці</th></tr></thead>
+    <tbody>
+     <tr><td>Довжина ребер</td><td>дріт для каркаса</td><td>см, дм, м</td></tr>
+     <tr><td>Площа поверхні</td><td>папір, щоб обклеїти («обгортка»)</td><td>см², дм², м²</td></tr>
+     <tr><td>Об’єм</td><td>скільки поміститься всередину («начинка»)</td><td>см³, дм³, м³, л</td></tr>
+    </tbody></table></div>
+   <h2>Розв’язуємо разом</h2>
+   <div class="ex card"><p class="task">Скільки картону потрібно на коробку з вимірами 6 см, 4 см і 3 см?</p>
+    <ol class="steps" data-steps>
+     <li>Що шукаємо: картон обгортає коробку — це площа поверхні.</li>
+     <li>Площі різних граней: 6 · 4 = 24; 4 · 3 = 12; 6 · 3 = 18.</li>
+     <li>Сума: 24 + 12 + 18 = 54.</li>
+     <li>Кожна грань має пару, тому множимо на 2: 54 · 2 = 108.</li>
+     <li>Відповідь: <b>108 см²</b>.</li>
+    </ol><button class="btn stepbtn">Показати наступний крок</button></div>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-urok-4"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- УРОК 5 -->
+<section class="view" id="urok-5"><div class="wrap">
+ <div class="lhead"><span class="lnum" style="background:#5a9ae6;border-color:#2b66b0">5</span><div><p class="kick">Урок 5 · близько 10 хвилин</p><h1>Куб числа</h1><p class="goal">Ти навчишся підносити число до куба й не плутати <i>a</i>³ з 3<i>a</i>.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <div class="fig"><svg id="cubeSvg" tabindex="0" role="img" aria-label="Куб, складений з маленьких кубиків"></svg><span class="tipc">Крути мишкою або пальцем</span></div>
+   <div class="ctrl"><label class="sl"><span>Число <i>n</i></span><input type="range" id="cN" min="1" max="6" value="3"><output>3</output></label></div>
+   <div class="info" id="cubeInfo" aria-live="polite"></div>
+  </div>
+  <div class="txt">
+   <div class="rule"><div class="f"><i>a</i>³ = <i>a</i> · <i>a</i> · <i>a</i></div><div class="s">Читаємо: «<i>a</i> в кубі». Число множимо само на себе тричі.</div></div>
+   <p>Чому «куб»? Бо саме стільки маленьких кубиків потрібно, щоб скласти великий куб з ребром <i>a</i>. Порівняй: <i>a</i>² = <i>a</i> · <i>a</i> — «<i>a</i> в квадраті» — площа квадрата.</p>
+   <div class="warn"><b>Головна пастка:</b> 2³ — це <b>не</b> 2 · 3 = 6. Правильно: 2³ = 2 · 2 · 2 = 8.</div>
+   <h2>Порядок дій</h2>
+   <p>Спочатку підносимо до степеня, потім множимо й ділимо, а вже потім додаємо й віднімаємо.</p>
+   <div class="ex card"><p class="task">Обчисли: 4³ − 5 · 2³.</p>
+    <ol class="steps" data-steps>
+     <li>Спочатку степені: 4³ = 4 · 4 · 4 = 64; 2³ = 2 · 2 · 2 = 8.</li>
+     <li>Потім множення: 5 · 8 = 40.</li>
+     <li>Потім віднімання: 64 − 40 = 24.</li>
+     <li>Відповідь: <b>24</b>.</li>
+    </ol><button class="btn stepbtn">Показати наступний крок</button></div>
+   <h2>Таблиця кубів</h2>
+   <p>Натисни на рядок — фігура покаже це число кубиками (до 6).</p>
+   <div class="scroll"><table class="cubetab" id="cubeTab"><thead><tr><th class="n">n</th><th class="n">n² (квадрат)</th><th class="n">n³ (куб)</th></tr></thead><tbody></tbody></table></div>
+   <p style="margin-top:12px"><b>Цікавинка:</b> 1³ + 2³ + 3³ = 1 + 8 + 27 = 36, а (1 + 2 + 3)² = 6² = 36. Збіг? Перевір для 1³ + 2³ + 3³ + 4³!</p>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-urok-5"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ===== §18 «КВАДРАТ І КУБ ЧИСЛА» (режим focus) ===== -->
+<section class="view fo" id="kv-1"><div class="wrap">
+ <div class="lhead"><span class="lnum">1</span><div><p class="kick">Урок 1 · §18, с. 150–151 · близько 15 хвилин</p><h1>Квадрат числа</h1><p class="goal">Ти навчишся підносити число до квадрата й не плутати 7² з 7 · 2.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <div class="fig"><svg id="sqSvg" role="img" aria-label="Квадрат, складений з клітинок"></svg></div>
+   <div class="ctrl"><label class="sl"><span>Число <i>a</i></span><input type="range" id="sqN" min="1" max="10" value="4"><output>4</output></label>
+    <div class="row"><button class="btn" id="sqTrap" aria-pressed="false">Порівняй з <i>a</i> · 2</button></div></div>
+   <div class="info" id="sqInfo" aria-live="polite"></div>
+  </div>
+  <div class="txt">
+   <p>Суму двох чисел 4 можна записати множенням: 4 + 4 = 4 · 2. А чи можна коротше записати <b>добуток</b> двох однакових множників 4 · 4? Так!</p>
+   <div class="rule"><div class="f">4 · 4 = 4²</div><div class="s">Читають: «чотири у квадраті». Велике число 4 показує, яке число множили саме на себе, а маленьке число 2 — скільки було множників.</div></div>
+   <div class="rule"><div class="f"><i>a</i>² = <i>a</i> · <i>a</i></div><div class="s"><b>Квадратом</b> числа <i>a</i> називають добуток цього числа на себе. Читають: «квадрат числа <i>a</i>» або «<i>a</i> у квадраті». Знаходити квадрат числа — означає <b>підносити число до квадрата</b>.</div></div>
+   <p>Чому «квадрат»? Подивись на малюнок: у квадраті <i>a</i> рядів по <i>a</i> клітинок, тобто <i>a</i> · <i>a</i> = <i>a</i>² клітинок.</p>
+   <div class="warn"><b>Пастки:</b> 25² ≠ 25 · 2 і 19² ≠ 19 + 19. Правильно: 25² = 25 · 25 = 625, 19² = 19 · 19 = 361.</div>
+   <h2>Розв’язуємо разом</h2>
+   <div class="ex card"><p class="task">Задача 1 (с. 151). Піднесіть число 8 до квадрата.</p>
+    <ol class="steps" data-steps><li>Піднести до квадрата — означає помножити число саме на себе.</li><li>Записуємо: 8² = 8 · 8.</li><li>Обчислюємо: 8 · 8 = 64.</li><li>Відповідь: <b>8² = 64</b>.</li></ol><button class="btn stepbtn">Показати наступний крок</button></div>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-kv-1"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="view fo" id="kv-2"><div class="wrap">
+ <div class="lhead"><span class="lnum" style="background:#5a9ae6;border-color:#2b66b0">2</span><div><p class="kick">Урок 2 · §18, с. 151 · близько 15 хвилин</p><h1>Куб числа</h1><p class="goal">Ти навчишся підносити число до куба й не плутати 5³ з 5 · 3.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <div class="fig"><svg id="kubSvg" tabindex="0" role="img" aria-label="Великий куб, складений з маленьких кубиків"></svg><span class="tipc">Крути мишкою або пальцем</span></div>
+   <div class="ctrl"><label class="sl"><span>Число <i>a</i></span><input type="range" id="kN" min="1" max="6" value="3"><output>3</output></label></div>
+   <div class="info" id="kubInfo" aria-live="polite"></div>
+  </div>
+  <div class="txt">
+   <p>Добуток 4 · 4 · 4 теж можна записати коротше:</p>
+   <div class="rule"><div class="f">4 · 4 · 4 = 4³</div><div class="s">Читають: «чотири в кубі». Число 4 показує, яке число множили саме на себе, а маленьке число 3 — скільки було множників.</div></div>
+   <div class="rule"><div class="f"><i>a</i>³ = <i>a</i> · <i>a</i> · <i>a</i></div><div class="s"><b>Кубом</b> числа <i>a</i> називають добуток трьох множників, кожний з яких дорівнює <i>a</i>. Читають: «куб числа <i>a</i>» або «<i>a</i> в кубі». Знаходити куб числа — означає <b>підносити число до куба</b>.</div></div>
+   <p>Чому «куб»? Великий куб, у якого на кожному ребрі <i>a</i> маленьких кубиків, складається з <i>a</i> · <i>a</i> · <i>a</i> = <i>a</i>³ кубиків. Покрути його на малюнку!</p>
+   <div class="warn"><b>Пастки:</b> 5³ ≠ 5 · 3 і 14³ ≠ 14 + 14 + 14. Правильно: 5³ = 5 · 5 · 5 = 125.</div>
+   <h2>Розв’язуємо разом</h2>
+   <div class="ex card"><p class="task">Піднесіть число 3 до куба.</p>
+    <ol class="steps" data-steps><li>Піднести до куба — означає взяти число множником тричі.</li><li>Записуємо: 3³ = 3 · 3 · 3.</li><li>Множимо по черзі: 3 · 3 = 9, а 9 · 3 = 27.</li><li>Відповідь: <b>3³ = 27</b>.</li></ol><button class="btn stepbtn">Показати наступний крок</button></div>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-kv-2"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="view fo" id="kv-3"><div class="wrap">
+ <div class="lhead"><span class="lnum" style="background:#f27a5e;border-color:#c24a2e">3</span><div><p class="kick">Урок 3 · §18, с. 152 · близько 15 хвилин</p><h1>Таблиця квадратів і кубів. Порівняння</h1><p class="goal">Ти запам’ятаєш квадрати й куби чисел від 1 до 9 і навчишся порівнювати вирази.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <h3>Терези: що важче?</h3>
+   <div class="fig" style="min-height:300px"><svg id="balSvg" viewBox="-20 0 440 320" role="img" aria-label="Терези з двома виразами"></svg></div>
+   <div class="ctrl">
+    <div class="sel2"><span>Ліва шалька</span><input type="number" id="bl" min="1" max="100" value="4" aria-label="Число на лівій шальці"><select id="blp" aria-label="Квадрат чи куб ліворуч"><option value="2" selected>² квадрат</option><option value="3">³ куб</option></select></div>
+    <div class="sel2"><span>Права шалька</span><input type="number" id="brr" min="1" max="100" value="3" aria-label="Число на правій шальці"><select id="brp" aria-label="Квадрат чи куб праворуч"><option value="2">² квадрат</option><option value="3" selected>³ куб</option></select></div>
+    <p style="margin:4px 0 0;font-weight:700">Як думаєш, що важче?</p>
+    <div class="row"><button class="btn pred" data-p="l">Ліва</button><button class="btn pred" data-p="eq">Рівні</button><button class="btn pred" data-p="r">Права</button><button class="btn pri" id="balNew">Нова пара</button></div>
+   </div>
+   <div class="info" id="balInfo" aria-live="polite">Обери, що важче, — і терези покажуть, чи ти правий.</div>
+  </div>
+  <div class="txt">
+   <p>Для швидких обчислень важливо <b>запам’ятати квадрати й куби одноцифрових чисел</b>. Натисни на стовпчик таблиці — побачиш, як отримали число.</p>
+   <div class="scroll"><table class="t38" id="t38"><caption style="text-align:left;color:var(--mut);font-weight:700;padding-bottom:6px">Таблиця 38 (с. 152)</caption><tbody></tbody></table></div>
+   <p class="info" id="t38m" aria-live="polite">Натисни на будь-яке число в таблиці.</p>
+   <h2>Картки: перевір пам’ять</h2>
+   <div class="card"><div class="fc"><span class="q" id="fcQ"></span><input type="text" inputmode="numeric" id="fcI" aria-label="Відповідь на картку" autocomplete="off"><button class="btn pri" id="fcB">Перевірити</button></div><p id="fcM" aria-live="polite" style="margin:10px 0 0;font-weight:700"></p><p id="fcS" style="margin:4px 0 0;color:var(--mut);font-weight:700"></p></div>
+   <h2>Як порівняти вирази</h2>
+   <div class="ex card"><p class="task">Задача 2 (с. 152). Порівняйте значення виразів 3² і 2³.</p>
+    <ol class="steps" data-steps><li>Піднесемо число 3 до квадрата: 3² = 3 · 3 = 9.</li><li>Піднесемо число 2 до куба: 2³ = 2 · 2 · 2 = 8.</li><li>Порівнюємо результати: 9 &gt; 8.</li><li>Відповідь: <b>3² &gt; 2³</b>.</li></ol><button class="btn stepbtn">Показати наступний крок</button></div>
+   <div class="warn"><b>Не вгадуй за виглядом!</b> 3² &gt; 2³, але 4² &lt; 3³ (16 &lt; 27). Завжди спочатку обчислюй.</div>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-kv-3"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="view fo" id="kv-4"><div class="wrap">
+ <div class="lhead"><span class="lnum">4</span><div><p class="kick">Урок 4 · §18, с. 152 · близько 20 хвилин</p><h1>Порядок дій у виразах з квадратом і кубом</h1><p class="goal">Ти навчишся правильно обчислювати вирази на зразок 3³ + 2 · 10² − 8.</p></div></div>
+ <div class="lesson">
+  <div class="stage card">
+   <h3>Машина порядку дій</h3>
+   <p style="margin:0;color:var(--mut)">Натискай на дії в тому порядку, в якому їх треба виконувати. Номери з’являться над діями — як у підручнику.</p>
+   <div class="row" id="ordPick" role="group" aria-label="Обери приклад" style="margin-top:10px"></div>
+   <div class="expr" id="ordExpr"></div>
+   <div class="info" id="ordMsg" aria-live="polite"></div>
+   <ol class="ordlog" id="ordLog"></ol>
+   <div class="row"><button class="btn" id="ordHelp">Підкажи наступну дію</button><button class="btn" id="ordReset">Почати знову</button></div>
+  </div>
+  <div class="txt">
+   <div class="rule"><div class="f">Спочатку — квадрати й куби</div><div class="s">Піднесення числа до квадрата чи куба — це <b>дії третього ступеня</b>, тому їх виконують першими.</div></div>
+   <ol class="clean">
+    <li>Дії в дужках.</li>
+    <li>Квадрати й куби чисел.</li>
+    <li>Множення й ділення (по черзі зліва направо).</li>
+    <li>Додавання й віднімання (по черзі зліва направо).</li>
+   </ol>
+   <h2>Розв’язуємо разом</h2>
+   <div class="ex card"><p class="task">Задача 3 (с. 152). Обчисліть значення виразу 3³ + 2 · 10² − 8.</p>
+    <ol class="steps" data-steps><li>Спочатку квадрати й куби: 3³ = 27, 10² = 100.</li><li>Маємо: 27 + 2 · 100 − 8. Тепер множення: 2 · 100 = 200.</li><li>Маємо: 27 + 200 − 8. Додавання й віднімання зліва направо: 27 + 200 = 227.</li><li>227 − 8 = 219.</li><li>Відповідь: <b>219</b>.</li></ol><button class="btn stepbtn">Показати наступний крок</button></div>
+   <h2>Вирази словами</h2>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Як сказано</th><th>Як записати</th></tr></thead>
+    <tbody>
+     <tr><td>сума квадрата числа 3 і числа 6</td><td>3² + 6</td></tr>
+     <tr><td>добуток числа 6 і квадрата числа 10</td><td>6 · 10²</td></tr>
+     <tr><td>частка куба числа 7 і числа 49</td><td>7³ : 49</td></tr>
+     <tr><td>сума квадратів чисел <i>a</i> і <i>b</i></td><td><i>a</i>² + <i>b</i>²</td></tr>
+     <tr><td>квадрат суми чисел <i>a</i> і <i>b</i></td><td>(<i>a</i> + <i>b</i>)²</td></tr>
+    </tbody></table></div>
+   <div class="warn"><b>Сума квадратів ≠ квадрат суми:</b> 2² + 3² = 4 + 9 = 13, а (2 + 3)² = 5² = 25.</div>
+   <h2>Рівняння</h2>
+   <p>Спочатку обчисли квадрат чи куб, а потім шукай невідоме як завжди. Наприклад: 4³ + <i>x</i> = 70 → 64 + <i>x</i> = 70 → <i>x</i> = 70 − 64 = 6.</p>
+   <h2>Перевір себе</h2>
+   <div class="card qbox" id="q-kv-4"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ТРЕНАЖЕР -->
+<section class="view" id="trenazher"><div class="wrap">
+ <div class="lhead"><span class="lnum" style="background:#6cc79b;border-color:#2f8f62">6</span><div><p class="kick">Скільки завгодно завдань</p><h1>Тренажер</h1><p class="goal">Завдання щоразу нові. Спробуй розв’язати 5 поспіль без помилок і підказок!</p></div></div>
+ <div class="tr-top">
+  <div class="card">
+   <h3>Які теми тренуємо</h3>
+   <div class="chk" id="trTopics">
+    <label class="geo"><input type="checkbox" value="vol" checked>Об’єм</label>
+    <label class="geo"><input type="checkbox" value="surf" checked>Площа поверхні</label>
+    <label class="geo"><input type="checkbox" value="edge" checked>Ребра</label>
+    <label class="geo"><input type="checkbox" value="pow" checked>Куб числа</label>
+    <label class="geo"><input type="checkbox" value="unit" checked>Одиниці</label>
+    <label class="geo"><input type="checkbox" value="miss">Знайди вимір</label>
+    <label class="fo"><input type="checkbox" value="sq" checked>Квадрат</label>
+    <label class="fo"><input type="checkbox" value="cube" checked>Куб</label>
+    <label class="fo"><input type="checkbox" value="root">Знайди число</label>
+    <label class="fo"><input type="checkbox" value="cmp" checked>Порівняння</label>
+    <label class="fo"><input type="checkbox" value="ord" checked>Порядок дій</label>
+    <label class="fo"><input type="checkbox" value="eq">Рівняння</label>
+    <label class="fo"><input type="checkbox" value="words">Вирази словами</label>
+    <label class="fo"><input type="checkbox" value="digit">Остання цифра</label>
+   </div>
+   <h3>Рівень</h3>
+   <div class="row" role="group" aria-label="Рівень"><button class="btn lvl on" data-l="0">Легкий</button><button class="btn lvl" data-l="1">Складніший</button></div>
+   <div class="stats"><div><b id="tSolved">0</b><span>розв’язано</span></div><div><b id="tStreak">0</b><span>серія</span></div><div><b id="tBest">0</b><span>рекорд серії</span></div></div>
+  </div>
+  <div class="card" id="trBox"></div>
+ </div>
+</div></section>
+
+<!-- ТЕСТ -->
+<section class="view" id="test"><div class="wrap">
+ <div class="lhead"><span class="lnum" style="background:#f27a5e;border-color:#c24a2e">7</span><div><p class="kick">12 завдань · близько 20 хвилин</p><h1>Тест самоперевірки</h1><p class="goal">Перевір, як ти зрозумів тему. Без підказки — 1 бал, з підказкою або з другої спроби — 0,5 бала. Наприкінці побачиш, що вже вийшло добре, а над чим ще варто попрацювати.</p></div></div>
+ <div class="card" id="testBox" style="max-width:820px"></div>
+</div></section>
+
+<!-- ПАМ’ЯТКА -->
+<section class="view" id="pamyatka"><div class="wrap">
+ <h1><span class="geo">Пам’ятка: куб і паралелепіпед</span><span class="fo">Пам’ятка: квадрат і куб числа</span></h1>
+ <p class="lead">Збережи або надрукуй (Ctrl + P, якщо сайт відкрито як файл).</p>
+ <div class="memo">
+  <div class="card fo"><h3>Квадрат числа</h3><div class="f">a² = a · a</div><p>Читають: «a у квадраті», «квадрат числа a».<br>8² = 8 · 8 = 64.</p></div>
+  <div class="card fo"><h3>Куб числа</h3><div class="f">a³ = a · a · a</div><p>Читають: «a в кубі», «куб числа a».<br>4³ = 4 · 4 · 4 = 64.</p></div>
+  <div class="card fo"><h3>Таблиця 38</h3><div class="scroll"><table class="t38"><tr><th>a</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th>a²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td></tr><tr><th>a³</th><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td></tr></table></div></div>
+  <div class="card fo"><h3>Порядок дій</h3><ol style="padding-left:1.2em;margin:0"><li>Дії в дужках.</li><li>Квадрати й куби.</li><li>Множення й ділення.</li><li>Додавання й віднімання.</li></ol><p style="margin-top:8px">3³ + 2 · 10² − 8 = 27 + 200 − 8 = 219</p></div>
+  <div class="card fo"><h3>Пастки</h3><p>7² ≠ 7 · 2 (49, а не 14)<br>5³ ≠ 5 · 3 (125, а не 15)<br>2 · 3² ≠ 6² (18, а не 36)<br>(2 + 3)² ≠ 2² + 3² (25, а не 13)</p></div>
+  <div class="card fo"><h3>Як порівняти</h3><p>Спочатку обчисли обидва вирази, потім порівнюй числа.<br>3² = 9, 2³ = 8, тому 3² &gt; 2³.</p></div>
+  <div class="card geo"><h3>Елементи</h3><p>Граней — <b>6</b>, ребер — <b>12</b>, вершин — <b>8</b>.</p><p>Куб: усі виміри рівні, грані — квадрати.</p></div>
+  <div class="card geo"><h3>Об’єм</h3><div class="f">V = a · b · c</div><div class="f">куб: V = a³</div><p>Одиниці: см³, дм³, м³, л.</p></div>
+  <div class="card geo"><h3>Площа поверхні</h3><div class="f">S = 2(ab + bc + ac)</div><div class="f">куб: S = 6a²</div><p>Одиниці: см², дм², м².</p></div>
+  <div class="card geo"><h3>Сума довжин ребер</h3><div class="f">L = 4(a + b + c)</div><div class="f">куб: L = 12a</div></div>
+  <div class="card"><h3>Куб числа</h3><div class="f">a³ = a · a · a</div><p>2³ = 8, 3³ = 27, 4³ = 64, 5³ = 125, 10³ = 1000.</p><p>Пастка: 2³ ≠ 2 · 3.</p></div>
+  <div class="card geo"><h3>Одиниці об’єму</h3><p>1 дм³ = 1000 см³ = 1 л<br>1 м³ = 1000 дм³ = 1000 л<br>1 см³ = 1 мл</p></div>
+  <div class="card geo"><h3>Розгортка куба</h3><p>6 рівних квадратів, усього 11 різних розгорток. Не розгортка: є квадрат 2×2 або 5 квадратів в ряд.</p></div>
+  <div class="card geo"><h3>Як розв’язувати задачу</h3><ol style="padding-left:1.2em;margin:0"><li>Що треба знайти: ребра, поверхню чи об’єм?</li><li>Випиши, що відомо.</li><li>Переведи все в однакові одиниці.</li><li>Обери формулу й підстав числа.</li><li>Обчисли і запиши відповідь з одиницями.</li></ol></div>
+ </div>
+</div></section>
+
+</main>
+
+<button class="botbtn" id="botBtn" aria-label="Помічник Кубик: відкрити" aria-expanded="false" aria-controls="botP"><span class="m-btn"></span></button>
+<div class="peek" id="peek" hidden></div>
+<section class="botp" id="botP" hidden aria-label="Помічник Кубик">
+ <header><span class="m-head"></span><b>Кубик-помічник</b><button id="botX" aria-label="Закрити помічника">×</button></header>
+ <div class="log" id="botLog" aria-live="polite"></div>
+ <div class="chips" id="chips"></div>
+ <form id="botF"><label class="sr" for="botI">Запитання</label><input id="botI" placeholder="Напиши запитання…" autocomplete="off"><button class="btn pri">Запитати</button></form>
+</section>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FOCUS=document.documentElement.classList.contains('focus');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kuby5b-v1';
+const S={name:'',lessons:{},tr:{solved:0,best:0},test:null,ng:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=n=>{const r=Math.round(n*1000)/1000;let [i,d]=String(Math.abs(r)).split('.');if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (r<0?'−':'')+i+(d?','+d:'')};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const parseNum=s=>{s=String(s).trim().replace(/[\s ]/g,'').replace(',','.').replace(/[^\d.\-−]/g,'').replace('−','-');return s===''?NaN:Number(s)};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+/* ---------- Кубик (маскот) ---------- */
+function mascot(m){
+ const eyes=m==='wow'?'<ellipse cx="13" cy="17" rx="5" ry="6.5" fill="#1c2541"/><ellipse cx="32" cy="17" rx="5" ry="6.5" fill="#1c2541"/><circle cx="14.5" cy="15" r="1.8" fill="#fff"/><circle cx="33.5" cy="15" r="1.8" fill="#fff"/>'
+  :m==='think'?'<ellipse cx="13" cy="18" rx="4" ry="5" fill="#1c2541"/><ellipse cx="32" cy="18" rx="4" ry="5" fill="#1c2541"/><path d="M8 9 L18 11 M27 11 L37 8" stroke="#1c2541" stroke-width="2.4" stroke-linecap="round"/>'
+  :'<ellipse cx="13" cy="18" rx="4" ry="5.2" fill="#1c2541"/><ellipse cx="32" cy="18" rx="4" ry="5.2" fill="#1c2541"/><circle cx="14.3" cy="16.3" r="1.5" fill="#fff"/><circle cx="33.3" cy="16.3" r="1.5" fill="#fff"/>';
+ const mouth=m==='wow'?'<ellipse cx="22.5" cy="35" rx="4" ry="5" fill="#1c2541"/>':m==='think'?'<path d="M15 36 Q22 32 30 35" stroke="#1c2541" stroke-width="2.6" fill="none" stroke-linecap="round"/>':'<path d="M12 30 Q22.5 44 33 30 Z" fill="#1c2541"/><path d="M17 36 Q22.5 40 28 36 Q22.5 38 17 36Z" fill="#ef5b3b"/>';
+ return `<svg viewBox="0 0 120 120" class="masc" aria-hidden="true"><ellipse cx="60" cy="113" rx="36" ry="5" fill="rgba(0,0,0,.13)"/><g stroke="#1c2541" stroke-width="3" stroke-linejoin="round"><polygon points="60,10 105,34 60,58 15,34" fill="#ffd864"/><polygon points="15,34 60,58 60,108 15,84" fill="#f6b40e"/><polygon points="60,58 105,34 105,84 60,108" fill="#d99400"/></g><path d="M66 60 L98 43" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/><g transform="translate(15 34) matrix(1 .533 0 1 0 0)"><circle cx="6" cy="28" r="3.6" fill="#ff8a6b" opacity=".75"/><circle cx="39" cy="28" r="3.6" fill="#ff8a6b" opacity=".75"/>${eyes}${mouth}</g></svg>`;
+}
+$('.m-logo').innerHTML=mascot('happy');$('.m-big').innerHTML=mascot('happy');$('.m-btn').innerHTML=mascot('happy');$('.m-head').innerHTML=mascot('happy');
+
+/* ---------- Помічник ---------- */
+const KB=[
+ {k:['різниц','відрізня','плута'],a:'<b>Площа поверхні</b> — це «обгортка»: скільки паперу треба, щоб обклеїти фігуру. Одиниці: см², дм², м².<br><b>Об’єм</b> — це «начинка»: скільки кубиків поміститься всередину. Одиниці: см³, дм³, м³, л.'},
+ {k:['куб числа','в кубі','степ','³','кубу числа','піднести','піднос'],a:'<b>a³ = a · a · a</b> — число множимо само на себе тричі.<br>2³ = 2 · 2 · 2 = 8 (а не 6!).<br>3³ = 27, 4³ = 64, 5³ = 125, 10³ = 1000.'},
+ {k:['розгорт','склеїт','складеться'],a:'Розгортка куба — це <b>6 квадратів</b>, з яких можна скласти куб. Їх буває 11 різних.<br>Не буде куба, якщо: є квадрат 2×2, або 5 квадратів стоять в ряд, або дві клітинки накладаються. Перевір на фігурі в уроці 2!'},
+ {k:['літр','одиниц','перевест','перевод','дм3','см3','м3','дм³','см³','м³','мл'],a:'<b>1 дм³ = 1 л = 1000 см³</b><br><b>1 м³ = 1000 дм³ = 1000 л</b><br>1 см³ = 1 мл.<br>Чому 1000? 1 дм = 10 см, тому 1 дм³ = 10 · 10 · 10 = 1000 см³.'},
+ {k:['площ','поверхн','обклеїт','фарб','картон','папер'],a:'Площа поверхні — сума площ усіх 6 граней.<br>Паралелепіпед: <b>S = 2 · (ab + bc + ac)</b>.<br>Куб: <b>S = 6 · a²</b>.<br>Не забудь множити на 2: кожна грань має пару!'},
+ {k:['обєм','обем','вміст','поміст','скільки води','скільки кубик'],a:'Об’єм — скільки кубиків поміститься всередину.<br>Паралелепіпед: <b>V = a · b · c</b>.<br>Куб: <b>V = a³ = a · a · a</b>.<br>Спершу перевір, що всі виміри в однакових одиницях.'},
+ {k:['сума ребер','суму ребер','довжин ребер','довжину ребер','дріт','каркас'],a:'Сума довжин усіх ребер:<br>паралелепіпед — <b>L = 4 · (a + b + c)</b>;<br>куб — <b>L = 12 · a</b>.'},
+ {k:['ребр','ребер'],a:'<b>Ребро</b> — відрізок, де зустрічаються дві грані («край» коробки). У паралелепіпеда й куба <b>12 ребер</b>: 4 внизу, 4 вгорі і 4 вертикальних.'},
+ {k:['вершин','кутик','кут'],a:'<b>Вершина</b> — точка, де сходяться три ребра (кутик). Вершин <b>8</b>: 4 внизу і 4 вгорі. Їх позначають A, B, C, D, A₁, B₁, C₁, D₁.'},
+ {k:['гран'],a:'<b>Грань</b> — плоска «стінка» фігури. Граней <b>6</b>: верх, низ, перед, зад, ліва й права. У паралелепіпеда грані — прямокутники, у куба — квадрати.'},
+ {k:['вимір','довжин','ширин','висот'],a:'Виміри — це <b>довжина a, ширина b і висота c</b>. У куба всі три виміри однакові.'},
+ {k:['паралелепіпед','коробк','цеглин'],a:'Прямокутний паралелепіпед — фігура, схожа на коробку чи цеглину. У нього 6 граней-прямокутників, 12 ребер і 8 вершин.'},
+ {k:['куб'],a:'<b>Куб</b> — прямокутний паралелепіпед, у якого всі виміри рівні. Його грані — 6 однакових квадратів. Об’єм: V = a³, площа поверхні: S = 6a².'},
+ {k:['не розумію','не знаю','допомож','як розвяз','задач','важко','складно'],a:'Давай по кроках:<br>1) Що треба знайти: ребра, поверхню чи об’єм?<br>2) Випиши, що відомо.<br>3) Переведи все в однакові одиниці.<br>4) Обери формулу й підстав числа.<br>5) Запиши відповідь з одиницями.<br>А в завданні натисни «Підказка» — там перший крок.'},
+ {k:['привіт','добр','хай'],a:'Привіт! Питай мене про грані, ребра, вершини, об’єм, площу поверхні, розгортки, одиниці чи куб числа.'},
+ {k:['дяку','спасиб'],a:'Будь ласка! Ти молодець, що вчишся.'}
+];
+const KB_KV=[
+ {k:['квадрат і куб','куб і квадрат','квадрат від куб','куб від квадрат'],a:'Квадрат — два однакові множники: <b>a² = a · a</b>. Куб — три: <b>a³ = a · a · a</b>.<br>Наприклад, 3² = 9, а 3³ = 27.'},
+ {k:['порядок','спочатку','яку дію','першою','дужк'],a:'Порядок дій:<br>1) дії в дужках;<br>2) квадрати й куби (дії третього ступеня);<br>3) множення й ділення;<br>4) додавання й віднімання — зліва направо.<br>3³ + 2 · 10² − 8 = 27 + 200 − 8 = 219.'},
+ {k:['порівн','більше','менше','важч'],a:'Щоб порівняти, наприклад, 3² і 2³, спочатку обчисли кожен вираз: 3² = 9, 2³ = 8. 9 > 8, тому 3² > 2³. Не вгадуй «на око»: 4² = 16, а 3³ = 27!'},
+ {k:['читати','читают','прочита','читаєт','як читаєт'],a:'4² читають «чотири у квадраті» або «квадрат числа 4».<br>4³ — «чотири в кубі» або «куб числа 4».'},
+ {k:['рівнян','невідом'],a:'Спочатку обчисли квадрат чи куб, а потім шукай невідоме як завжди.<br>2³ + x = 10 → 8 + x = 10 → x = 10 − 8 = 2.'},
+ {k:['остан','закінчу'],a:'Остання цифра квадрата чи куба залежить лише від останньої цифри числа. 87² закінчується так само, як 7² = 49, тобто цифрою 9.'},
+ {k:['сума квадрат','квадрат сум','різниц','добуток','частк','словами','запиш'],a:'«Сума квадратів чисел a і b» — це a² + b².<br>«Квадрат суми чисел a і b» — це (a + b)².<br>«Добуток числа 6 і квадрата числа 10» — це 6 · 10².'},
+ {k:['знайти число','знайди число','знайди а','знайти а','корін'],a:'Якщо a² = 36, шукай число, яке на себе дає 36: 6 · 6 = 36, тож a = 6. Не ділі на 2! Допоможе таблиця 38.'},
+ {k:['таблиц'],a:'Таблиця 38 (с. 152):<br>квадрати 1–9: 1, 4, 9, 16, 25, 36, 49, 64, 81;<br>куби 1–9: 1, 8, 27, 64, 125, 216, 343, 512, 729.'},
+ {k:['квадрат','²'],a:'<b>a² = a · a</b> — число множимо саме на себе.<br>7² = 7 · 7 = 49 (а не 14!).<br>Чому «квадрат»? Квадрат зі стороною a клітинок має a² клітинок.'}
+];
+if(FOCUS)KB.unshift(...KB_KV);
+const CHIPS=FOCUS?['Що таке квадрат числа?','Що таке куб числа?','Як читати 4³?','Який порядок дій?','Як порівняти 3² і 2³?','Як знайти число, якщо a² = 36?','Не розумію задачу']:['Що таке ребро?','Як знайти об’єм?','Як знайти площу поверхні?','Що таке куб числа?','Скільки літрів у дм³?','Чим площа відрізняється від об’єму?','Не розумію задачу'];
+
+const PRAISE=['Чудово! Так тримати!','Правильно! Ти справжній майстер кубиків.','Супер! Ще трохи — і ти експерт.','Влучно! Рахуєш як калькулятор.','Відмінно! Мені подобається, як ти думаєш.'];
+const TRY=['Не біда! Подивись на підказку і спробуй ще раз.','Майже! Перевір обчислення ще раз.','Помилки — це теж навчання. Спробуй ще!'];
+const TIPS={home:()=>`Привіт${S.name?', '+S.name:''}! Проходь сходинки по черзі. Якщо щось незрозуміло — натисни на мене.`,
+ 'kv-1':()=>'Рухай повзунок і натисни «Порівняй з a · 2». Бачиш, що 7² — це не 14?',
+ 'kv-2':()=>'Покрути великий куб. Скільки в ньому маленьких кубиків?',
+ 'kv-3':()=>'Вгадай, яка шалька терезів важча, — а потім перевір!',
+ 'kv-4':()=>'Натискай на дії в правильному порядку: спочатку квадрати й куби!',
+ 'urok-1':()=>'Покрути фігуру і натисни «Ребра». Порахуй разом зі мною: 4 внизу, 4 вгорі, 4 стоять!',
+ 'urok-2':()=>'Обери розгортку і натисни «Скласти» — подивись, як 6 квадратів стають кубом.',
+ 'urok-3':()=>'Об’єм — це скільки кубиків поміститься. Натисни «Рахувати по шарах».',
+ 'urok-4':()=>'Площа поверхні — скільки паперу, щоб обклеїти коробку. Змінюй виміри й дивись на розгортку.',
+ 'urok-5':()=>'Запам’ятай: 2³ — це 2 · 2 · 2, а не 2 · 3!',
+ trenazher:()=>'Тут завдання не закінчуються. Спробуй серію з 5 без помилок!',
+ test:()=>'Не поспішай. Підказки можна брати, але без них буде більше балів.',
+ pamyatka:()=>'Тут усі формули на одній сторінці.',
+ };
+const bot={
+ log:$('#botLog'),peekT:0,
+ face(m){$('.m-btn').innerHTML=mascot(m);$('.m-head').innerHTML=mascot(m)},
+ add(html,who){const d=document.createElement('div');d.className='msg '+who;if(who==='u')d.textContent=html;else d.innerHTML=html;this.log.append(d);this.log.scrollTop=this.log.scrollHeight},
+ say(html,mood='happy'){this.face(mood);this.add(html,'b');if($('#botP').hidden)this.peek(html)},
+ peek(html){const p=$('#peek');p.innerHTML=html;p.hidden=false;clearTimeout(this.peekT);this.peekT=setTimeout(()=>p.hidden=true,innerWidth<600?4500:7000)},
+ open(v){$('#botP').hidden=!v;$('#botBtn').setAttribute('aria-expanded',v);$('#peek').hidden=true;if(v){this.log.scrollTop=this.log.scrollHeight;$('#botI').focus()}},
+ ask(t){this.add(t,'u');const n=t.toLowerCase().replace(/[’ʼ'`]/g,'');const e=KB.find(e=>e.k.some(w=>n.includes(w)));
+  setTimeout(()=>{this.face(e?'happy':'think');this.add(e?e.a:'Я ще вчуся і не зрозумів запитання. Спробуй інакше, наприклад: «що таке грань», «як знайти об’єм», «як перевести літри». Або обери кнопку нижче.','b')},250)}
+};
+$('#chips').innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)bot.ask(b.textContent)});
+$('#botF').addEventListener('submit',e=>{e.preventDefault();const v=$('#botI').value.trim();if(v){bot.ask(v);$('#botI').value=''}});
+$('#botBtn').onclick=()=>bot.open($('#botP').hidden);$('#botX').onclick=()=>{bot.open(false);$('#botBtn').focus()};
+$('#peek').onclick=()=>bot.open(true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#botP').hidden)bot.open(false)});
+bot.add('Привіт! Я Кубик. Обери запитання нижче або напиши своє.','b');
+
+/* ---------- 3D ---------- */
+const rot=(p,v)=>{const[x,y,z]=p,cy=Math.cos(v.yaw),sy=Math.sin(v.yaw),cp=Math.cos(v.pitch),sp=Math.sin(v.pitch);const x1=x*cy+z*sy,z1=-x*sy+z*cy;return[x1,y*cp-z1*sp,y*sp+z1*cp]};
+const viewers=[];
+function viewer(svg,draw,init={}){
+ const v=Object.assign({yaw:-.62,pitch:.48,spin:!reduce},init);let d=null;
+ const go=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(W&&H)draw(v,W,H)};
+ svg.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,yaw:v.yaw,pitch:v.pitch};v.spin=false;try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+ svg.addEventListener('pointermove',e=>{if(!d)return;v.yaw=d.yaw+(e.clientX-d.x)*.012;v.pitch=Math.max(-1.35,Math.min(1.35,d.pitch+(e.clientY-d.y)*.012));go()});
+ const up=()=>d=null;svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ svg.addEventListener('keydown',e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(!k)return;e.preventDefault();v.spin=false;v.yaw+=k[0];v.pitch=Math.max(-1.35,Math.min(1.35,v.pitch+k[1]));go()});
+ const ro=new ResizeObserver(go);ro.observe(svg);
+ const w={svg,v,go};viewers.push(w);return w;
+}
+let last=0;
+function loop(t){const dt=Math.min(50,t-(last||t));last=t;for(const w of viewers){if(w.v.spin&&w.svg.closest('.view.on')){w.v.yaw+=dt*.00035;w.go()}}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function bindRange(id,cb){const r=$('#'+id),o=r.nextElementSibling;const f=()=>{o.textContent=r.value+(r.dataset.suf||'');cb(+r.value)};r.addEventListener('input',f);return r}
+
+/* Урок 1: паралелепіпед */
+const box={a:4,b:3,c:2,m:'faces'};
+const FC={y:'#ffd864',b:'#8fbcf0',r:'#f6a08a'};
+const BF=[{i:[0,1,2,3],n:[0,-1,0],c:'y'},{i:[4,5,6,7],n:[0,1,0],c:'y'},{i:[0,1,5,4],n:[0,0,1],c:'b'},{i:[3,2,6,7],n:[0,0,-1],c:'b'},{i:[0,3,7,4],n:[-1,0,0],c:'r'},{i:[1,2,6,5],n:[1,0,0],c:'r'}];
+const BE=[[0,1,'a'],[3,2,'a'],[4,5,'a'],[7,6,'a'],[1,2,'b'],[0,3,'b'],[5,6,'b'],[4,7,'b'],[0,4,'c'],[1,5,'c'],[2,6,'c'],[3,7,'c']];
+const EC={a:'#e0482a',b:'#2f7fd8',c:'#d39a00'};
+const VN=['A','B','C','D','A₁','B₁','C₁','D₁'];
+const boxV=viewer($('#boxSvg'),(v,W,H)=>{
+ const{a,b,c,m}=box,A=a/2,B=b/2,C=c/2;
+ const P=[[-A,-C,B],[A,-C,B],[A,-C,-B],[-A,-C,-B],[-A,C,B],[A,C,B],[A,C,-B],[-A,C,-B]];
+ const s=Math.min(W,H)*.40/Math.max(Math.hypot(a,b,c)/2,2.3);
+ const R=P.map(p=>rot(p,v)),Q=R.map(r=>[W/2+s*r[0],H/2-s*r[1]]);
+ const front=BF.filter(f=>rot(f.n,v)[2]>1e-6);
+ const visV=new Set(front.flatMap(f=>f.i));
+ const onFront=(i,j)=>front.some(f=>f.i.includes(i)&&f.i.includes(j));
+ let o='';
+ front.forEach((f,k)=>{const fill=m==='faces'?FC[f.c]:'rgba(143,188,240,.28)';o+=`<polygon points="${pts(f.i.map(i=>Q[i]))}" fill="${fill}" opacity="${m==='faces'?.92:1}"/>`});
+ BE.forEach((e,k)=>{const vis=onFront(e[0],e[1]);const col=m==='edges'?EC[e[2]]:'currentColor';const sw=m==='edges'?4:2.4;
+  o+=`<line x1="${Q[e[0]][0].toFixed(1)}" y1="${Q[e[0]][1].toFixed(1)}" x2="${Q[e[1]][0].toFixed(1)}" y2="${Q[e[1]][1].toFixed(1)}" stroke="${col}" stroke-width="${vis?sw:sw*.75}" ${vis?'':'stroke-dasharray="7 6" opacity=".75"'} stroke-linecap="round"/>`});
+ const cx=W/2,cy=H/2;
+ if(m==='faces'){front.forEach(f=>{const g=f.i.map(i=>Q[i]).reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);o+=`<text x="${g[0].toFixed(1)}" y="${(g[1]+7).toFixed(1)}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="20" fill="#1c2541">${BF.indexOf(f)+1}</text>`})}
+ if(m==='edges'){BE.forEach((e,k)=>{const mx=(Q[e[0]][0]+Q[e[1]][0])/2,my=(Q[e[0]][1]+Q[e[1]][1])/2;const vis=onFront(e[0],e[1]);o+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="${EC[e[2]]}" opacity="${vis?1:.6}"/><text x="${mx.toFixed(1)}" y="${(my+4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">${k+1}</text>`})}
+ if(m==='verts'){Q.forEach((q,i)=>{const vis=visV.has(i);const dx=q[0]-cx,dy=q[1]-cy,l=Math.hypot(dx,dy)||1;o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${vis?7:5.5}" fill="${vis?'#ef5b3b':'#f6a08a'}" stroke="#1c2541" stroke-width="1.5"/><text x="${(q[0]+dx/l*20).toFixed(1)}" y="${(q[1]+dy/l*20+6).toFixed(1)}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="700" font-size="17" fill="currentColor" opacity="${vis?1:.6}">${VN[i]}</text>`})}
+ if(m==='dims'){[[0,1,'a',box.a],[1,2,'b',box.b],[1,5,'c',box.c]].forEach(([i,j,n,val])=>{const mx=(Q[i][0]+Q[j][0])/2,my=(Q[i][1]+Q[j][1])/2,dx=mx-cx,dy=my-cy,l=Math.hypot(dx,dy)||1;
+  o+=`<line x1="${Q[i][0].toFixed(1)}" y1="${Q[i][1].toFixed(1)}" x2="${Q[j][0].toFixed(1)}" y2="${Q[j][1].toFixed(1)}" stroke="${EC[n]}" stroke-width="5" stroke-linecap="round"/><text x="${(mx+dx/l*26).toFixed(1)}" y="${(my+dy/l*26+6).toFixed(1)}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="18" fill="${EC[n]}">${n} = ${val}</text>`})}
+ $('#boxSvg').innerHTML=o;
+});
+function boxInfo(){const cube=box.a===box.b&&box.b===box.c;const t={faces:'Граней — <b>6</b>. Протилежні грані однакові, тому пофарбовані одним кольором. Видно лише 3 грані, ще 3 — ззаду.',edges:'Ребер — <b>12</b>: 4 червоні (довжина), 4 сині (ширина), 4 жовті (висота). Невидимі ребра — штрихові.',verts:'Вершин — <b>8</b>: <i>A, B, C, D</i> унизу та <i>A₁, B₁, C₁, D₁</i> угорі.',dims:`Довжина <b>${box.a}</b>, ширина <b>${box.b}</b>, висота <b>${box.c}</b>.`}[box.m];
+ $('#boxInfo').innerHTML=t+(cube?' <b>Усі виміри рівні — це куб!</b>':'')}
+const sync1=()=>{['A','B','C'].forEach(k=>{const r=$('#b'+k);r.value=box[k.toLowerCase()];r.nextElementSibling.textContent=r.value});boxInfo();boxV.go()};
+['A','B','C'].forEach(k=>bindRange('b'+k,val=>{box[k.toLowerCase()]=val;boxInfo();boxV.go()}));
+$$('.mode').forEach(b=>b.onclick=()=>{box.m=b.dataset.m;$$('.mode').forEach(x=>x.classList.toggle('on',x===b));boxInfo();boxV.go()});
+$('#mkCube').onclick=()=>{box.a=box.b=box.c=3;sync1();bot.say('Тепер усі виміри по 3. Бачиш? Усі грані стали квадратами — це куб!','wow')};
+$('#mkBox').onclick=()=>{box.a=4;box.b=3;box.c=2;sync1()};
+boxInfo();
+
+/* Урок 2: розгортки */
+const NETS=[
+ {c:[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],ok:1,why:'«Хрестик» — найвідоміша розгортка куба.'},
+ {c:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],ok:0,why:'Прямокутник 2×3 містить квадрат 2×2. Грані налізуть одна на одну.'},
+ {c:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],ok:1,why:'«Сходинки» складаються в куб.'},
+ {c:[[0,0],[1,0],[2,0],[3,0],[4,0],[1,1]],ok:0,why:'П’ять квадратів в ряд: п’ятий налізе на перший.'},
+ {c:[[0,0],[1,0],[2,0],[1,1],[1,2],[1,3]],ok:1,why:'Літера «Т» — теж розгортка куба.'},
+ {c:[[0,0],[2,0],[0,1],[1,1],[2,1],[3,1]],ok:0,why:'Обидва верхні квадрати стануть кришкою — кришка двічі, а одного боку немає.'},
+ {c:[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]],ok:1,why:'Дві смуги по 3 квадрати зі зсувом — це розгортка.'},
+ {c:[[0,0],[1,0],[2,0],[3,0],[0,1],[3,1]],ok:0,why:'Обидва нижні квадрати стануть дном — дно двічі, а кришки немає.'},
+ {c:[[0,0],[0,1],[1,1],[2,1],[3,1],[3,2]],ok:1,why:'Ряд із 4 квадратів і по одному зверху та знизу — розгортка.'}
+];
+function netSvg(c,cs=22){const w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1;return `<svg viewBox="-2 -2 ${w*cs+4} ${h*cs+4}" aria-hidden="true">${c.map(([x,y])=>`<rect x="${x*cs}" y="${y*cs}" width="${cs}" height="${cs}" fill="#ffd864" stroke="#1c2541" stroke-width="1.6"/>`).join('')}</svg>`}
+const mm=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+const mv=(A,p)=>A.map(r=>r[0]*p[0]+r[1]*p[1]+r[2]*p[2]);
+const ap=(M,p)=>{const r=mv(M.R,p);return[r[0]+M.t[0],r[1]+M.t[1],r[2]+M.t[2]]};
+const comp=(A,B)=>({R:mm(A.R,B.R),t:ap(A,B.t)});
+function hinge(pc,cc,th){const u=[cc[0]-pc[0],0,cc[1]-pc[1]],d=[-u[2],0,u[0]],c=Math.cos(th),s=Math.sin(th),t=1-c,[x,y,z]=d;
+ const R=[[t*x*x+c,t*x*y-s*z,t*x*z+s*y],[t*x*y+s*z,t*y*y+c,t*y*z-s*x],[t*x*z-s*y,t*y*z+s*x,t*z*z+c]];
+ const p=[pc[0]+.5+u[0]/2,0,pc[1]+.5+u[2]/2],rp=mv(R,p);return{R,t:[p[0]-rp[0],p[1]-rp[1],p[2]-rp[2]]}}
+function foldNet(cells,th){
+ const key=c=>c[0]+','+c[1],idx=new Map(cells.map((c,i)=>[key(c),i]));
+ const nb=cells.map(c=>[[1,0],[-1,0],[0,1],[0,-1]].map(d=>idx.get(key([c[0]+d[0],c[1]+d[1]]))).filter(i=>i!==undefined));
+ let root=0;nb.forEach((n,i)=>{if(n.length>nb[root].length)root=i});
+ const M=[];M[root]={R:[[1,0,0],[0,1,0],[0,0,1]],t:[0,0,0]};const q=[root];
+ while(q.length){const p=q.shift();for(const c of nb[p])if(!M[c]){M[c]=comp(M[p],hinge(cells[p],cells[c],th));q.push(c)}}
+ return cells.map((c,i)=>({k:i,p:[[c[0],0,c[1]],[c[0]+1,0,c[1]],[c[0]+1,0,c[1]+1],[c[0],0,c[1]+1]].map(p=>ap(M[i],p))}));
+}
+const FCOL=['#ffd864','#8fbcf0','#f6a08a','#8fd9b4','#c9b2f0','#ffb96b'];
+const fold={n:0,t:0,anim:0};
+function cubeCheck(F){const all=F.flatMap(f=>f.p);const ext=[0,1,2].map(i=>Math.max(...all.map(p=>p[i]))-Math.min(...all.map(p=>p[i])));
+ const cen=F.map(f=>f.p.reduce((s,p)=>s.map((v,i)=>v+p[i]/4),[0,0,0]).map(v=>Math.round(v*100)).join(','));
+ const dup=new Set(cen.filter((c,i)=>cen.indexOf(c)!==i));
+ return{ok:ext.every(e=>Math.abs(e-1)<.01)&&dup.size===0,clash:F.filter((f,i)=>dup.has(cen[i])).map(f=>f.k)}}
+const foldV=viewer($('#foldSvg'),(v,W,H)=>{
+ const F=foldNet(NETS[fold.n].c,fold.t*Math.PI/2);
+ const all=F.flatMap(f=>f.p),g=all.reduce((s,p)=>s.map((x,i)=>x+p[i]/all.length),[0,0,0]);
+ const Rr=Math.max(...all.map(p=>Math.hypot(p[0]-g[0],p[1]-g[1],p[2]-g[2])));
+ const s=Math.min(W,H)*.42/(Rr*.55+1.1);
+ const done=fold.t>.999,chk=done?cubeCheck(F):{clash:[]};
+ const L=F.map(f=>{const r=f.p.map(p=>rot([p[0]-g[0],p[1]-g[1],p[2]-g[2]],v));return{k:f.k,z:r.reduce((s,p)=>s+p[2],0)/4,q:r.map(p=>[W/2+s*p[0],H/2-s*p[1]])}}).sort((a,b)=>a.z-b.z);
+ $('#foldSvg').innerHTML=L.map(f=>{const c=f.q.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);const bad=chk.clash.includes(f.k);
+  return `<polygon points="${pts(f.q)}" fill="${bad?'#ef5b3b':FCOL[f.k]}" opacity=".93" stroke="#1c2541" stroke-width="2" stroke-linejoin="round"/><text x="${c[0].toFixed(1)}" y="${(c[1]+6).toFixed(1)}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="17" fill="#1c2541">${f.k+1}</text>`}).join('');
+ const info=$('#foldInfo');
+ if(!done)info.innerHTML=fold.t<.001?'Це плоска розгортка з 6 квадратів. Натисни «Скласти» або тягни повзунок.':'Згинаємо… Кожен квадрат повертається навколо спільного ребра.';
+ else info.innerHTML=chk.ok?'<b>Вийшов куб!</b> Усі 6 граней на своїх місцях.':'<b>Куб не вийшов.</b> Червоні грані налізли одна на одну — значить, якоїсь грані бракує. Це не розгортка куба.';
+
+},{pitch:.75,yaw:-.5});
+function setFold(t){fold.t=t;$('#foldR').value=Math.round(t*100);$('#foldR').nextElementSibling.textContent=Math.round(t*100)+'%';foldV.go()}
+function animFold(to){cancelAnimationFrame(fold.anim);if(reduce){setFold(to);return}const from=fold.t,t0=performance.now(),dur=1400*Math.abs(to-from)+1;
+ const st=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-(-2*k+2)**2/2;setFold(from+(to-from)*e);if(k<1)fold.anim=requestAnimationFrame(st);else if(to===1){const c=cubeCheck(foldNet(NETS[fold.n].c,Math.PI/2));bot.say(c.ok?'Бачиш? Склалося в куб!':'Ой, грані налізли одна на одну. З такої фігури куб не складеться.',c.ok?'wow':'think')}};fold.anim=requestAnimationFrame(st)}
+bindRange('foldR',v=>{cancelAnimationFrame(fold.anim);fold.t=v/100;$('#foldR').nextElementSibling.textContent=v+'%';foldV.go()});
+$('#foldBtn').onclick=()=>animFold(1);$('#unfoldBtn').onclick=()=>animFold(0);
+function pickNet(i,go){fold.n=i;$$('#netPick button').forEach((b,j)=>b.classList.toggle('on',j===i));setFold(0);if(go)setTimeout(()=>animFold(1),250)}
+$('#netPick').innerHTML=NETS.map((n,i)=>`<button type="button" aria-label="Розгортка ${i+1}">${netSvg(n.c,12)}</button>`).join('');
+$$('#netPick button').forEach((b,i)=>b.onclick=()=>pickNet(i,false));pickNet(0,false);
+/* гра */
+const ngAns={};
+$('#netGame').innerHTML=NETS.map((n,i)=>`<div class="ng" data-i="${i}">${netSvg(n.c)}<div class="row"><button type="button" class="btn" data-a="1">Складеться</button><button type="button" class="btn" data-a="0">Ні</button></div><button type="button" class="btn tryf">Перевір складанням</button><div class="m" aria-live="polite"></div></div>`).join('');
+$('#netGame').addEventListener('click',e=>{const b=e.target.closest('button'),c=e.target.closest('.ng');if(!b||!c)return;const i=+c.dataset.i,n=NETS[i];
+ if(b.classList.contains('tryf')){pickNet(i,true);if(matchMedia('(max-width:900px)').matches)$('#urok-2 .stage').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+ if(i in ngAns)return;const ok=+b.dataset.a===n.ok;ngAns[i]=ok;c.classList.add(ok?'good':'badc');$$('[data-a]',c).forEach(x=>x.disabled=true);
+ $('.m',c).innerHTML=(ok?'<b style="color:var(--ok)">Так!</b> ':'<b style="color:var(--bad)">Не так.</b> ')+n.why;
+ bot.say(ok?pick(PRAISE):'Натисни «Перевір складанням» — побачиш, що відбувається.',ok?'happy':'think');
+ const k=Object.keys(ngAns).length;if(k===NETS.length){const r=Object.values(ngAns).filter(Boolean).length;S.ng=r;save();const el=$('#ngScore');el.hidden=false;el.innerHTML=`Ти правильно визначив <b>${r} з ${NETS.length}</b>. ${r>=7?'Чудовий результат!':'Покрути розгортки на фігурі ще раз — і спробуй склеїти кубик з паперу.'}`}});
+
+/* Урок 3: об’єм кубиками */
+const vol={a:4,b:3,c:2,show:99,hi:-1,timer:0};
+const SH={t:['#a9cdf5','#ffe48f'],f:['#5b9be6','#f6b40e'],s:['#3a76c4','#d99400']};
+function cubesDraw(svg,v,W,H,a,b,c,show,hi,Rfix){
+ const s=Math.min(W,H)*.44/Rfix,set=new Set();
+ for(let y=0;y<Math.min(c,show);y++)for(let x=0;x<a;x++)for(let z=0;z<b;z++)set.add(x+','+y+','+z);
+ const N=[[1,0,0,'s'],[-1,0,0,'s'],[0,1,0,'t'],[0,-1,0,'t'],[0,0,1,'f'],[0,0,-1,'f']].filter(n=>rot(n,v)[2]>1e-6);
+ const out=[];
+ for(const k of set){const[x,y,z]=k.split(',').map(Number);
+  for(const n of N){if(set.has((x+n[0])+','+(y+n[1])+','+(z+n[2])))continue;
+   const cx=x+.5-a/2+n[0]/2,cy=y+.5-c/2+n[1]/2,cz=z+.5-b/2+n[2]/2;
+   const ax=n[0]?[[0,1,0],[0,0,1]]:n[1]?[[1,0,0],[0,0,1]]:[[1,0,0],[0,1,0]];
+   const P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[cx+(ax[0][0]*i+ax[1][0]*j)/2,cy+(ax[0][1]*i+ax[1][1]*j)/2,cz+(ax[0][2]*i+ax[1][2]*j)/2]).map(p=>rot(p,v));
+   out.push({z:P.reduce((s,p)=>s+p[2],0)/4,q:P.map(p=>[W/2+s*p[0],H/2-s*p[1]]),c:SH[n[3]][y===hi?1:0]})}}
+ out.sort((p,q)=>p.z-q.z);
+ svg.innerHTML=out.map(f=>`<polygon points="${pts(f.q)}" fill="${f.c}" stroke="#1c2541" stroke-width="1.1" stroke-linejoin="round"/>`).join('');
+}
+const volV=viewer($('#volSvg'),(v,W,H)=>cubesDraw($('#volSvg'),v,W,H,vol.a,vol.b,vol.c,vol.show,vol.hi,Math.max(Math.hypot(vol.a,vol.b,vol.c)/2,3.4)),{pitch:.62});
+function volInfo(){const{a,b,c}=vol,l=a*b;
+ if(vol.hi>=0)$('#volInfo').innerHTML=`Шар ${vol.hi+1}: <b>${a} · ${b} = ${l}</b> кубиків. Усього вже: ${vol.hi+1} · ${l} = <b>${(vol.hi+1)*l}</b>.`;
+ else $('#volInfo').innerHTML=`В одному шарі: ${a} · ${b} = <b>${l}</b> кубиків. Шарів: <b>${c}</b>.<br>Об’єм: V = ${a} · ${b} · ${c} = <b>${a*b*c} см³</b> (якщо кубик — 1 см³).`}
+['A','B','C'].forEach(k=>bindRange('v'+k,val=>{clearInterval(vol.timer);vol[k.toLowerCase()]=val;vol.show=99;vol.hi=-1;volInfo();volV.go()}));
+$('#layBtn').onclick=()=>{clearInterval(vol.timer);vol.show=0;vol.hi=-1;volV.v.spin=false;let k=0;
+ const step=()=>{if(k>=vol.c){clearInterval(vol.timer);vol.show=99;vol.hi=-1;volInfo();volV.go();bot.say(`Разом ${vol.c} шари по ${vol.a*vol.b} кубиків — це ${vol.a*vol.b*vol.c} кубиків. Ось і об’єм!`,'wow');return}
+  vol.show=k+1;vol.hi=k;volInfo();volV.go();k++};step();vol.timer=setInterval(step,reduce?600:1300)};
+volInfo();
+
+/* Урок 4: розгортка паралелепіпеда */
+const sf={a:4,b:3,c:2};
+function surfDraw(){const svg=$('#surfSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const{a,b,c}=sf;
+ const TW=2*b+a,TH=2*b+2*c,u=Math.min((W-24)/TW,(H-24)/TH),ox=(W-TW*u)/2,oy=(H-TH*u)/2;
+ const F=[[b,0,a,b,'#ffd864','верх'],[0,b,b,c,'#f6a08a','ліва'],[b,b,a,c,'#8fbcf0','перед'],[b+a,b,b,c,'#f6a08a','права'],[b,b+c,a,b,'#ffd864','низ'],[b,2*b+c,a,c,'#8fbcf0','зад']];
+ let o='';
+ for(const[x,y,w,h,col,nm]of F){const X=ox+x*u,Y=oy+y*u;o+=`<rect x="${X}" y="${Y}" width="${w*u}" height="${h*u}" fill="${col}"/>`;
+  for(let i=1;i<w;i++)o+=`<line x1="${X+i*u}" y1="${Y}" x2="${X+i*u}" y2="${Y+h*u}" stroke="#1c2541" stroke-opacity=".18"/>`;
+  for(let j=1;j<h;j++)o+=`<line x1="${X}" y1="${Y+j*u}" x2="${X+w*u}" y2="${Y+j*u}" stroke="#1c2541" stroke-opacity=".18"/>`;
+  o+=`<rect x="${X}" y="${Y}" width="${w*u}" height="${h*u}" fill="none" stroke="#1c2541" stroke-width="2"/>`;
+  if(w*u>=58&&h*u>=34)o+=`<text x="${X+w*u/2}" y="${Y+h*u/2+6}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="700" font-size="${Math.min(16,w*u/5)}" fill="#1c2541">${w}·${h}=${w*h}</text>`;
+  else if(w*u>=24&&h*u>=18)o+=`<text x="${X+w*u/2}" y="${Y+h*u/2+5}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="700" font-size="13" fill="#1c2541">${w*h}</text>`}
+ svg.innerHTML=o;
+ const ab=a*b,ac=a*c,bc=b*c,cube=a===b&&b===c;
+ $('#surfInfo').innerHTML=`<span class="pill p-y">верх і низ</span> 2 · ${a}·${b} = ${2*ab}<br><span class="pill p-b">перед і зад</span> 2 · ${a}·${c} = ${2*ac}<br><span class="pill p-r">ліва й права</span> 2 · ${b}·${c} = ${2*bc}<br>S = ${2*ab} + ${2*ac} + ${2*bc} = <b style="white-space:nowrap">${2*(ab+ac+bc)} см²</b>${cube?` &nbsp;(куб: 6 · ${a}² = ${6*a*a})`:''}<br>Сума ребер: L = 4 · (${a} + ${b} + ${c}) = <b style="white-space:nowrap">${4*(a+b+c)} см</b>`}
+new ResizeObserver(surfDraw).observe($('#surfSvg'));
+['A','B','C'].forEach(k=>bindRange('s'+k,val=>{sf[k.toLowerCase()]=val;surfDraw()}));
+
+/* Урок 5: куб числа */
+const cb={n:3};
+const cubeV=viewer($('#cubeSvg'),(v,W,H)=>cubesDraw($('#cubeSvg'),v,W,H,cb.n,cb.n,cb.n,99,-1,Math.max(cb.n*.87,3.2)),{pitch:.62});
+function cubeInfo(){const n=cb.n;$('#cubeInfo').innerHTML=`${n}³ = ${n} · ${n} · ${n} = <b>${n**3}</b>. Куб з ребром ${n} складається з ${n**3} маленьких кубиків.`+(n>1?` А 3 · ${n} = ${3*n} — зовсім інше число!`:'')}
+const cN=bindRange('cN',val=>{cb.n=val;cubeInfo();cubeV.go()});cubeInfo();
+$('#cubeTab tbody').innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>`<tr data-n="${n}"><td class="n">${n}</td><td class="n">${n*n}</td><td class="n"><b>${fmt(n**3)}</b></td></tr>`).join('');
+$('#cubeTab').addEventListener('click',e=>{const r=e.target.closest('tr[data-n]');if(!r)return;const n=+r.dataset.n;if(n<=6){cb.n=n;cN.value=n;cN.nextElementSibling.textContent=n;cubeInfo();cubeV.go()}else bot.say(`${n}³ = ${fmt(n**3)}. Це забагато кубиків для малюнка, але рахується так само: ${n} · ${n} · ${n}.`,'wow')});
+
+/* ===== §18: квадрат з клітинок ===== */
+const SUP={2:'²',3:'³'},pw=(b,p)=>b+SUP[p],pv=([b,p])=>b**p,pex=([b,p])=>Array(p).fill(b).join(' · ');
+const sq={n:4,trap:false};
+function sqDraw(){const svg=$('#sqSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const n=sq.n,c=Math.min((W-60)/n,(H-60)/n,44),ox=(W-n*c)/2+8,oy=(H-n*c)/2+8;let o='';
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const t=sq.trap&&j<2;o+=`<rect x="${(ox+j*c).toFixed(1)}" y="${(oy+i*c).toFixed(1)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}" fill="${t?'#f6a08a':'#ffd864'}" stroke="#1c2541" stroke-width="1.5"/>`}
+ o+=`<text x="${ox+n*c/2}" y="${oy-10}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="18" fill="currentColor">${n}</text><text x="${ox-12}" y="${oy+n*c/2+6}" text-anchor="end" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="18" fill="currentColor">${n}</text>`;
+ svg.innerHTML=o;
+ $('#sqInfo').innerHTML=`${n}² = ${n} · ${n} = <b>${n*n}</b>. У квадраті ${n} ${n<5&&n>1?'ряди':'рядів'} по ${n} клітинок.`+(sq.trap?`<br>А ${n} · 2 = <b>${2*n}</b> — це лише ${n>=2?'два червоні стовпчики':'дві клітинки'}. ${n>2?'Бачиш, наскільки менше?':n===2?'Для 2 збігається випадково: 2 · 2 = 2 + 2.':''}`:'')}
+new ResizeObserver(sqDraw).observe($('#sqSvg'));
+bindRange('sqN',v=>{sq.n=v;sqDraw()});
+$('#sqTrap').onclick=e=>{sq.trap=!sq.trap;e.currentTarget.classList.toggle('on',sq.trap);e.currentTarget.setAttribute('aria-pressed',sq.trap);sqDraw();if(sq.trap&&sq.n>2)bot.say(`${sq.n}² = ${sq.n*sq.n}, а ${sq.n} · 2 = ${2*sq.n}. Зовсім різні числа!`,'wow')};
+
+/* ===== §18: куб з кубиків ===== */
+const kb={n:3};
+const kubV=viewer($('#kubSvg'),(v,W,H)=>cubesDraw($('#kubSvg'),v,W,H,kb.n,kb.n,kb.n,99,-1,Math.max(kb.n*.87,3.2)),{pitch:.62});
+function kubInfo(){const n=kb.n;$('#kubInfo').innerHTML=`${n}³ = ${n} · ${n} · ${n} = <b>${n**3}</b>. На кожному ребрі ${n} ${n===1?'кубик':n<5?'кубики':'кубиків'}, а всього їх ${n**3}.`+(n>1?` А ${n} · 3 = ${3*n} — зовсім інше число!`:'')}
+bindRange('kN',v=>{kb.n=v;kubInfo();kubV.go()});kubInfo();
+
+/* ===== §18: терези ===== */
+const bal={l:[4,2],r:[3,3],shown:false,ang:0,tgt:0,raf:0};
+function balDraw(){const a=bal.ang*Math.PI/180,c=Math.cos(a),s=Math.sin(a),px=200,py=78,L=[px-150*c,py-150*s],R=[px+150*c,py+150*s];
+ const F='font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800"';
+ const pan=(x,y,E,col)=>`<line x1="${x}" y1="${y}" x2="${x-48}" y2="${y+92}" stroke="currentColor" stroke-width="2"/><line x1="${x}" y1="${y}" x2="${x+48}" y2="${y+92}" stroke="currentColor" stroke-width="2"/><path d="M${x-62} ${y+92} Q${x} ${y+130} ${x+62} ${y+92} Z" fill="${col}" stroke="#1c2541" stroke-width="2.5"/><rect x="${x-46}" y="${y+40}" width="92" height="46" rx="10" fill="#fff" stroke="#1c2541" stroke-width="2"/><text x="${x}" y="${y+73}" text-anchor="middle" ${F} font-size="26" fill="#1c2541">${pw(...E)}</text><text x="${x}" y="${y+152}" text-anchor="middle" ${F} font-size="22" fill="currentColor">${bal.shown?'= '+fmt(pv(E)):'= ?'}</text>`;
+ $('#balSvg').innerHTML=`<path d="M150 312 L250 312 L228 292 L172 292Z" fill="#8a6d4a"/><rect x="194" y="${py}" width="12" height="216" fill="#a5835a"/>${pan(L[0],L[1],bal.l,'#8fbcf0')}${pan(R[0],R[1],bal.r,'#f6a08a')}<line x1="${L[0].toFixed(1)}" y1="${L[1].toFixed(1)}" x2="${R[0].toFixed(1)}" y2="${R[1].toFixed(1)}" stroke="#1c2541" stroke-width="8" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="11" fill="#f6b40e" stroke="#1c2541" stroke-width="2.5"/>`}
+function balAnim(){cancelAnimationFrame(bal.raf);if(reduce){bal.ang=bal.tgt;balDraw();return}const st=()=>{bal.ang+=(bal.tgt-bal.ang)*.12;if(Math.abs(bal.tgt-bal.ang)<.15)bal.ang=bal.tgt;balDraw();if(bal.ang!==bal.tgt)bal.raf=requestAnimationFrame(st)};st()}
+function balRead(){const cl=v=>Math.max(1,Math.min(100,parseInt(v,10)||1));bal.l=[cl($('#bl').value),+$('#blp').value];bal.r=[cl($('#brr').value),+$('#brp').value];bal.shown=false;bal.tgt=0;balAnim();$('#balInfo').textContent='Як думаєш, що важче? Обери відповідь.'}
+['bl','blp','brr','brp'].forEach(id=>$('#'+id).addEventListener('change',balRead));
+$('#balNew').onclick=()=>{let A,B;do{A=[rnd(1,10),pick([2,3])];B=[rnd(1,10),pick([2,3])]}while(A[0]===B[0]&&A[1]===B[1]);$('#bl').value=A[0];$('#blp').value=A[1];$('#brr').value=B[0];$('#brp').value=B[1];balRead()};
+$$('.pred').forEach(b=>b.onclick=()=>{balRead();const L=pv(bal.l),R=pv(bal.r),truth=L>R?'l':L<R?'r':'eq';bal.shown=true;bal.tgt=truth==='l'?-12:truth==='r'?12:0;balAnim();
+ const ok=b.dataset.p===truth,sign=L>R?'>':L<R?'<':'=';
+ $('#balInfo').innerHTML=`${ok?'<b style="color:var(--ok)">Так!</b>':'<b style="color:var(--bad)">Ні.</b>'} ${pw(...bal.l)} = ${pex(bal.l)} = ${fmt(L)}; ${pw(...bal.r)} = ${pex(bal.r)} = ${fmt(R)}. Отже, <b>${pw(...bal.l)} ${sign} ${pw(...bal.r)}</b>.`;
+ bot.say(ok?pick(PRAISE):'Не вгадуй — спочатку обчисли обидва вирази!',ok?'happy':'think')});
+balDraw();
+
+/* ===== §18: таблиця 38 і картки ===== */
+$('#t38 tbody').innerHTML=`<tr><th><i>a</i></th>${[1,2,3,4,5,6,7,8,9].map(a=>`<th data-a="${a}">${a}</th>`).join('')}</tr><tr><th><i>a</i>²</th>${[1,2,3,4,5,6,7,8,9].map(a=>`<td data-a="${a}" data-p="2">${a*a}</td>`).join('')}</tr><tr><th><i>a</i>³</th>${[1,2,3,4,5,6,7,8,9].map(a=>`<td data-a="${a}" data-p="3">${a**3}</td>`).join('')}</tr>`;
+$('#t38').addEventListener('click',e=>{const c=e.target.closest('[data-a]');if(!c)return;const a=+c.dataset.a,p=+c.dataset.p||0;
+ $('#t38m').innerHTML=p?`${pw(a,p)} = ${pex([a,p])} = <b>${a**p}</b>`:`${a}² = ${a} · ${a} = <b>${a*a}</b>; ${a}³ = ${a} · ${a} · ${a} = <b>${a**3}</b>`});
+const fc={a:0,p:2,ok:0,all:0,t:0};
+function fcNew(){fc.a=rnd(1,9);fc.p=pick([2,3]);$('#fcQ').textContent=pw(fc.a,fc.p)+' =';$('#fcI').value='';$('#fcM').textContent=''}
+function fcCheck(){const v=parseNum($('#fcI').value);if(isNaN(v)){$('#fcM').textContent='Впиши число.';return}const r=fc.a**fc.p;fc.all++;clearTimeout(fc.t);
+ if(v===r){fc.ok++;$('#fcM').innerHTML=`<span style="color:var(--ok)">Правильно! ${pw(fc.a,fc.p)} = ${r}</span>`;fc.t=setTimeout(()=>{fcNew();$('#fcI').focus()},900)}
+ else{$('#fcM').innerHTML=`<span style="color:var(--bad)">Ні: ${pw(fc.a,fc.p)} = ${pex([fc.a,fc.p])} = ${r}.</span>`+(v===fc.a*fc.p?` Ти помножив ${fc.a} на ${fc.p}.`:'');fc.t=setTimeout(()=>{fcNew();$('#fcI').focus()},2600)}
+ $('#fcS').textContent=`Правильно: ${fc.ok} з ${fc.all}`}
+$('#fcB').onclick=fcCheck;$('#fcI').addEventListener('keydown',e=>{if(e.key==='Enter')fcCheck()});fcNew();
+
+/* ===== §18: машина порядку дій ===== */
+const WHY={pow:'Спочатку підносимо до квадрата чи куба — це дії третього ступеня.',mul:'Далі множення й ділення.',add:'Додавання й віднімання — останні, по черзі зліва направо.'};
+const ORD=[
+ {t:['3³#a','+#b','2','·#c','10²#d','−#e','8'],s:{a:[1,'3³ = 3 · 3 · 3 = 27'],d:[1,'10² = 10 · 10 = 100'],c:[2,'2 · 100 = 200'],b:[3,'27 + 200 = 227'],e:[4,'227 − 8 = 219']},ans:219},
+ {t:['200','−#b','5²#a','·#c','4'],s:{a:[1,'5² = 5 · 5 = 25'],c:[2,'25 · 4 = 100'],b:[3,'200 − 100 = 100']},ans:100},
+ {t:['50','+#b','2³#a','·#c','6'],s:{a:[1,'2³ = 2 · 2 · 2 = 8'],c:[2,'8 · 6 = 48'],b:[3,'50 + 48 = 98']},ans:98},
+ {t:['(','40','−#b','2³#a',')','·#c','3'],s:{a:[1,'2³ = 2 · 2 · 2 = 8','Спочатку дія в дужках. А в дужках першим іде куб.'],b:[2,'40 − 8 = 32','Закінчуємо дію в дужках.'],c:[3,'32 · 3 = 96']},ans:96},
+ {t:['400','−#c','(','4','·#a','3',')²#b'],s:{a:[1,'4 · 3 = 12','Спочатку дія в дужках.'],b:[2,'12² = 12 · 12 = 144','Тепер підносимо до квадрата значення дужки.'],c:[3,'400 − 144 = 256']},ans:256},
+ {t:['4³#a','−#b','5','·#c','2³#d'],s:{a:[1,'4³ = 4 · 4 · 4 = 64'],d:[1,'2³ = 2 · 2 · 2 = 8'],c:[2,'5 · 8 = 40'],b:[3,'64 − 40 = 24']},ans:24},
+ {t:['90','−#b','6²#a',':#c','4'],s:{a:[1,'6² = 6 · 6 = 36'],c:[2,'36 : 4 = 9'],b:[3,'90 − 9 = 81']},ans:81}
+];
+const ordS={i:0,done:{},k:0};
+const opType=t=>/[²³]/.test(t)?'pow':/[·:]/.test(t)?'mul':'add';
+function ordPending(){const E=ORD[ordS.i],ids=Object.keys(E.s).filter(id=>!ordS.done[id]);if(!ids.length)return[];const g=Math.min(...ids.map(id=>E.s[id][0]));return ids.filter(id=>E.s[id][0]===g)}
+function ordWhy(id){const E=ORD[ordS.i],st=E.s[id],tok=E.t.find(x=>x.endsWith('#'+id)).split('#')[0];return st[2]||WHY[opType(tok)]}
+function ordRender(){const E=ORD[ordS.i];
+ $('#ordExpr').innerHTML=E.t.map(x=>{const[txt,id]=x.split('#');if(!id)return`<span class="tok">${txt}</span>`;const n=ordS.done[id];return`<button type="button" class="tok${n?' done':''}" data-id="${id}" aria-label="Дія ${txt}${n?', виконано '+n+'-ю':''}"${n?' disabled':''}>${n?`<span class="num">${n}</span>`:''}${txt}</button>`}).join('');
+ $('#ordLog').innerHTML=Object.entries(ordS.done).sort((a,b)=>a[1]-b[1]).map(([id])=>`<li>${E.s[id][1]}</li>`).join('');
+ $$('#ordPick button').forEach((b,j)=>b.classList.toggle('on',j===ordS.i))}
+function ordStart(i){ordS.i=i;ordS.done={};ordS.k=0;ordRender();$('#ordMsg').textContent='Яку дію виконуємо першою? Натисни на неї.'}
+$('#ordPick').innerHTML='<span style="font-weight:700">Приклад:</span>'+ORD.map((E,i)=>`<button type="button" class="btn" style="min-width:44px;padding:8px 12px" aria-label="${i===0?'Задача 3 з підручника':'Приклад '+(i+1)}">${i+1}</button>`).join('');
+$$('#ordPick button').forEach((b,i)=>b.onclick=()=>ordStart(i));
+$('#ordExpr').addEventListener('click',e=>{const b=e.target.closest('button.tok');if(!b||b.disabled)return;const id=b.dataset.id,pend=ordPending();
+ if(pend.includes(id)){ordS.done[id]=++ordS.k;ordRender();const E=ORD[ordS.i];
+  if(!ordPending().length){$('#ordMsg').innerHTML=`<b style="color:var(--ok)">Готово!</b> Значення виразу: <b>${E.ans}</b>.`;bot.say(pick(PRAISE),'wow')}
+  else $('#ordMsg').innerHTML=`<b style="color:var(--ok)">Так!</b> ${E.s[id][1]}. Яка дія наступна?`}
+ else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const w=ordWhy(pend[0]);$('#ordMsg').innerHTML=`<b style="color:var(--bad)">Ще рано для цієї дії.</b> ${w}`;bot.say(w,'think')}});
+$('#ordHelp').onclick=()=>{const p=ordPending();if(!p.length)return;const b=$(`#ordExpr [data-id="${p[0]}"]`);b.classList.add('glow');setTimeout(()=>b.classList.remove('glow'),1600);$('#ordMsg').innerHTML=ordWhy(p[0])};
+$('#ordReset').onclick=()=>ordStart(ordS.i);
+ordStart(0);
+
+/* ---------- Покрокові приклади ---------- */
+$$('.ex').forEach(ex=>{const li=$$('.steps li',ex),b=$('.stepbtn',ex);let k=1;li.forEach((l,i)=>l.hidden=i>=k);
+ b.onclick=()=>{li[k].hidden=false;k++;if(k>=li.length){b.textContent='Усі кроки показано';b.disabled=true}}});
+
+/* ---------- Рушій завдань ---------- */
+function quiz(root,qs,opt){
+ let i=0;const res=[];
+ const dots=()=>qs.map((_,j)=>`<i class="${j<i?(res[j]===1?'g':res[j]>0?'y':'r'):j===i?'c':''}"></i>`).join('');
+ function show(focus){
+  if(i>=qs.length){root.innerHTML=opt.onEnd(res,()=>{i=0;res.length=0;show(true)});opt.after&&opt.after(root,()=>{i=0;res.length=0;show(true)});return}
+  const q=qs[i];let tries=0,hints=0,done=false,sel=null;const H=q.hints||[];
+  root.innerHTML=`${opt.single?'':`<div class="qhead"><span>Завдання ${i+1} з ${qs.length}</span><span class="dots" aria-hidden="true">${dots()}</span></div>`}
+   <div class="qt">${q.q}</div>
+   ${q.opts?`<div class="opts${q.nets?' nets':''}" role="radiogroup">${q.opts.map((o,j)=>`<button type="button" class="opt" role="radio" aria-checked="false" data-j="${j}">${q.nets?o+`<span>Варіант ${j+1}</span>`:o}</button>`).join('')}</div>`
+   :`<div class="ans"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Твоя відповідь" placeholder="Відповідь"><span class="unit">${q.unit||''}</span></div>`}
+   <div class="qbtns"><button type="button" class="btn pri chk">Перевірити</button><button type="button" class="btn hb"${H.length?'':' hidden'}>Підказка</button></div>
+   <div class="hints"></div><div class="fb" aria-live="polite"></div><div class="nx"></div>`;
+  const inp=$('input',root),fb=$('.fb',root),hb=$('.hb',root),hs=$('.hints',root);
+  if(focus&&inp)inp.focus({preventScroll:false});
+  $$('.opt',root).forEach(b=>b.onclick=()=>{if(done)return;sel=+b.dataset.j;$$('.opt',root).forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)})});
+  const hint=()=>{if(hints>=H.length)return false;hs.insertAdjacentHTML('beforeend',`<div class="hint"><b>Підказка ${hints+1}.</b> ${H[hints]}</div>`);hints++;if(hints>=H.length)hb.disabled=true;return true};
+  hb.onclick=()=>{if(done)return;hint();bot.face('think')};
+  const finish=()=>{done=true;$('.chk',root).disabled=true;hb.disabled=true;if(inp)inp.disabled=true;
+   if(q.opts)$$('.opt',root).forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('right');else if(j===sel)b.classList.add('wrong')});
+   const nb=document.createElement('button');nb.type='button';nb.className='btn pri';nb.style.marginTop='12px';nb.textContent=opt.single?'Нове завдання':i+1<qs.length?'Далі':'Завершити';
+   nb.onclick=()=>{i++;show(true)};$('.nx',root).append(nb);nb.focus({preventScroll:true})};
+  const check=()=>{if(done)return;let val,ok;
+   if(q.opts){if(sel===null){fb.className='fb note';fb.textContent='Спочатку обери варіант відповіді.';return}val=sel;ok=sel===q.ans}
+   else{val=parseNum(inp.value);if(isNaN(val)){fb.className='fb note';fb.textContent='Впиши число. Можна з комою, наприклад 2,5.';inp.focus();return}ok=Math.abs(val-q.ans)<1e-6}
+   const trap=q.trap&&q.trap[String(val)];
+   if(ok){const p=tries===0&&hints===0?1:.5;res[i]=p;fb.className='fb ok';fb.innerHTML=`<b>${p===1?pick(['Правильно!','Чудово!','Так тримати!','Супер!']):'Правильно!'}</b>${q.sol?`<div class="sol">${q.sol}</div>`:''}`;
+    bot.say(p===1?pick(PRAISE):'Молодець, що не здався! З підказкою теж рахується.','happy');opt.onAnswer&&opt.onAnswer(p);finish()}
+   else{tries++;if(tries<2){fb.className='fb bad';fb.innerHTML=`<b>Поки що ні.</b> ${trap||'Перевір обчислення і спробуй ще раз.'}`;hint();bot.say(trap||pick(TRY),'think');if(inp)inp.select()}
+    else{res[i]=0;fb.className='fb bad';fb.innerHTML=`<b>Правильна відповідь: ${q.opts?(q.nets?'варіант '+(q.ans+1):q.opts[q.ans]):fmt(q.ans)+' '+(q.unit||'')}.</b>${trap?`<div>${trap}</div>`:''}${q.sol?`<div class="sol"><b>Розв’язання:</b> ${q.sol}</div>`:''}`;
+     bot.say('Нічого страшного! Прочитай розв’язання — наступного разу вийде.','think');opt.onAnswer&&opt.onAnswer(0);finish()}}};
+  $('.chk',root).onclick=check;if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+ }
+ show(false);
+}
+
+/* ---------- Дані уроків ---------- */
+const LQ={
+'urok-1':[
+ {q:'Скільки <b>граней</b> у прямокутного паралелепіпеда?',ans:6,hints:['Грані — це плоскі «стінки» фігури. Подивись на коробку.','Верх, низ, перед, зад, ліва й права — порахуй.'],sol:'Верх і низ, перед і зад, ліва й права — разом <b>6 граней</b>.',trap:{'8':'8 — це вершини (кутики). А грані — плоскі стінки.','12':'12 — це ребра. А грані — плоскі стінки.','4':'Ти порахував лише бічні грані. Не забудь верх і низ!'}},
+ {q:'Скільки <b>ребер</b> у куба?',ans:12,hints:['Ребро — відрізок, де зустрічаються дві грані.','Рахуй частинами: 4 внизу, 4 вгорі і 4 вертикальні.'],sol:'4 + 4 + 4 = <b>12 ребер</b>.',trap:{'8':'8 — це вершини. Ребра — відрізки між вершинами.','6':'6 — це грані. Ребра — «краї» граней.','4':'Ти порахував лише одну «рамку». Є ще верх і вертикальні ребра.'}},
+ {q:'Скільки <b>вершин</b> у прямокутного паралелепіпеда?',ans:8,hints:['Вершина — точка, де сходяться три ребра (кутик).','4 вершини внизу і 4 вгорі.'],sol:'4 + 4 = <b>8 вершин</b>.',trap:{'12':'12 — це ребра. А вершини — кутики.','6':'6 — це грані. А вершини — кутики.','4':'Не забудь вершини вгорі!'}},
+ {q:'Яка фігура є <b>гранню куба</b>?',opts:['Квадрат','Прямокутник, що не є квадратом','Трикутник','Коло'],ans:0,hints:['У куба всі ребра однакові.','Чотирикутник з рівними сторонами і прямими кутами — це…'],sol:'Усі ребра куба рівні, тому кожна грань — <b>квадрат</b>.'},
+ {q:'Довжина, ширина й висота коробки — по 7 см. Як називається така фігура?',opts:['Куб','Піраміда','Циліндр','Такої коробки не буває'],ans:0,hints:['Що буде, якщо всі три виміри однакові? Натисни «Зробити кубом» на фігурі.'],sol:'Прямокутний паралелепіпед, у якого всі виміри рівні, — це <b>куб</b>.'},
+ {q:'Довжина паралелепіпеда — 5 см. Скільки його ребер мають довжину 5 см?',ans:4,hints:['Натисни «Ребра» на фігурі: ребра однакової довжини мають однаковий колір.','Довжина є внизу спереду, внизу ззаду, вгорі спереду і вгорі ззаду.'],sol:'Ребер кожного виміру — по <b>4</b>: 4 довжини, 4 ширини, 4 висоти. Разом 12.',trap:{'1':'Подивись на фігуру в режимі «Ребра»: червоних ребер (довжина) кілька.','2':'Не забудь про верхні ребра.','12':'12 — це всі ребра. А довжину мають лише червоні.'}}
+],
+'urok-2':[
+ {q:'Зі скількох квадратів складається розгортка куба?',ans:6,hints:['Кожен квадрат розгортки — це одна грань куба.','Скільки граней у куба?'],sol:'Граней у куба 6, тому в розгортці <b>6 квадратів</b>.',trap:{'4':'Тоді не вистачить верху й низу. Граней у куба 6.','8':'8 — це вершини куба. А квадратів стільки, скільки граней.'}},
+ {q:'Яка з цих фігур — розгортка куба?',nets:true,opts:[netSvg(NETS[1].c),netSvg(NETS[0].c),netSvg(NETS[3].c)],ans:1,hints:['Шукай, чи немає квадрата 2×2 або ряду з 5 квадратів.','«Хрестик» — найвідоміша розгортка.'],sol:'Варіант 2 — «хрестик». У варіанті 1 є квадрат 2×2, у варіанті 3 п’ять квадратів в ряд.'},
+ {q:'Скільки існує різних розгорток куба?',opts:['6','8','11','20'],ans:2,hints:['Їх більше, ніж граней у куба, але менше, ніж 12.'],sol:'Різних розгорток куба рівно <b>11</b>.'},
+ {q:'Яка з фігур <b>не</b> складеться в куб?',nets:true,opts:[netSvg(NETS[2].c),netSvg(NETS[4].c),netSvg(NETS[7].c)],ans:2,hints:['Уяви, що квадрат у ряду — дно. Куди загнуться ті, що під ним?','У варіанті 3 обидва нижні квадрати загнуться в одне й те саме місце.'],sol:'У варіанті 3 обидва нижні квадрати стануть дном — дно двічі, а кришки немає. «Сходинки» і «Т» — розгортки.'}
+],
+'urok-3':[
+ {q:'Знайди об’єм коробки з вимірами 5 см, 3 см і 2 см.',ans:30,unit:'см³',hints:['V = a · b · c.','5 · 3 = 15 кубиків в одному шарі. А шарів — 2.'],sol:'V = 5 · 3 · 2 = 15 · 2 = <b>30 см³</b>.',trap:{'10':'Ти додав виміри. Для об’єму їх треба перемножити.','62':'Це площа поверхні. А потрібен об’єм — добуток вимірів.','15':'Це лише один шар. Шарів 2.'}},
+ {q:'Знайди об’єм куба з ребром 4 см.',ans:64,unit:'см³',hints:['V = a³ = a · a · a.','4 · 4 = 16, і ще помножити на 4.'],sol:'V = 4³ = 4 · 4 · 4 = 16 · 4 = <b>64 см³</b>.',trap:{'12':'4³ — це не 4 · 3! Треба 4 · 4 · 4.','16':'Ти помножив лише двічі. Треба 4 · 4 · 4.','96':'96 см² — площа поверхні цього куба. А потрібен об’єм.'}},
+ {q:'Скільки літрів в 1 дм³?',ans:1,unit:'л',hints:['Уяви кубик з ребром 10 см — це майже пакет молока.','1 л = 1 дм³.'],sol:'<b>1 дм³ = 1 л</b>.',trap:{'1000':'1000 — це см³ в 1 дм³. А літр дорівнює саме 1 дм³.','10':'Ні, 1 дм³ — це рівно 1 літр.'}},
+ {q:'2 м³ = … дм³',ans:2000,unit:'дм³',hints:['1 м = 10 дм, тому 1 м³ = 10 · 10 · 10 дм³.','1 м³ = 1000 дм³.'],sol:'1 м³ = 1000 дм³, тому 2 м³ = 2 · 1000 = <b>2000 дм³</b>.',trap:{'20':'1 м = 10 дм, але 1 м³ = 10 · 10 · 10 = 1000 дм³.','200':'Для кубічних одиниць множимо на 10 тричі: 1 м³ = 1000 дм³.'}},
+ {q:'Акваріум має довжину 50 см, ширину 30 см і висоту 40 см. Скільки <b>літрів</b> води в нього вміститься?',ans:60,unit:'л',hints:['Переведи в дециметри: 50 см = 5 дм, 30 см = 3 дм, 40 см = 4 дм.','V = 5 · 3 · 4 дм³. А 1 дм³ = 1 л.'],sol:'5 дм · 3 дм · 4 дм = <b>60 дм³ = 60 л</b>.<br>Або: 50 · 30 · 40 = 60 000 см³, а 60 000 : 1000 = 60 л.',trap:{'60000':'Це об’єм у см³. А питають у літрах: 1 л = 1000 см³.','120':'Ти додав виміри. Для об’єму треба перемножити.','600':'Перевір: 60 000 см³ : 1000 = 60 л.'}}
+],
+'urok-4':[
+ {q:'Знайди площу поверхні куба з ребром 3 см.',ans:54,unit:'см²',hints:['У куба 6 однакових граней-квадратів: S = 6 · a².','Площа однієї грані: 3 · 3 = 9 см².'],sol:'Одна грань: 3 · 3 = 9 см². Граней 6: S = 6 · 9 = <b>54 см²</b>.',trap:{'9':'Це площа лише однієї грані. А граней у куба 6.','27':'27 — це об’єм (3³). А площа поверхні — сума площ граней.','36':'Граней у куба 6, а не 4.','18':'Це 6 · 3. А площа грані — 3 · 3 = 9.'}},
+ {q:'Знайди площу поверхні прямокутного паралелепіпеда з вимірами 4 см, 3 см і 2 см.',ans:52,unit:'см²',hints:['S = 2 · (a·b + b·c + a·c).','a·b = 12, b·c = 6, a·c = 8. Додай і помнож на 2.'],sol:'S = 2 · (4·3 + 3·2 + 4·2) = 2 · (12 + 6 + 8) = 2 · 26 = <b>52 см²</b>.',trap:{'26':'Ти знайшов площі трьох різних граней, але кожна має пару. Помнож на 2.','24':'24 — це об’єм (см³). А потрібна площа поверхні.'}},
+ {q:'Знайди суму довжин усіх ребер куба з ребром 5 см.',ans:60,unit:'см',hints:['Скільки ребер у куба?','У куба 12 рівних ребер: 12 · 5.'],sol:'L = 12 · 5 = <b>60 см</b>.',trap:{'20':'Ти порахував 4 ребра, а їх 12.','40':'Ти порахував 8 ребер, а їх 12.','125':'Це об’єм. А потрібна сума довжин ребер.','150':'Це площа поверхні. А потрібна довжина ребер.'}},
+ {q:'У яких одиницях вимірюють площу поверхні?',opts:['см','см²','см³','л'],ans:1,hints:['Площа — «скільки квадратиків», об’єм — «скільки кубиків».'],sol:'Площу вимірюють у <b>квадратних</b> одиницях: см², дм², м².'},
+ {q:'Треба обклеїти папером <b>ящик без кришки</b>: довжина 5 дм, ширина 4 дм, висота 3 дм. Скільки дм² паперу потрібно?',ans:74,unit:'дм²',hints:['Кришки немає — граней не 6, а 5. Дно лише одне.','Дно: 5 · 4 = 20. Перед і зад: 2 · 5 · 3 = 30. Боки: 2 · 4 · 3 = 24.'],sol:'Дно: 5 · 4 = 20 дм². Перед і зад: 2 · 5 · 3 = 30 дм². Боки: 2 · 4 · 3 = 24 дм².<br>S = 20 + 30 + 24 = <b>74 дм²</b>.',trap:{'94':'94 — уся поверхня з кришкою. А кришки немає: відніми 5 · 4 = 20.','60':'60 — це об’єм ящика. А потрібна площа паперу.'}}
+],
+'urok-5':[
+ {q:'Обчисли 2³.',ans:8,hints:['2³ = 2 · 2 · 2.','2 · 2 = 4, потім 4 · 2.'],sol:'2³ = 2 · 2 · 2 = <b>8</b>.',trap:{'6':'2³ — це не 2 · 3! Число 2 множимо само на себе тричі: 2 · 2 · 2.','4':'Це 2². Для куба помнож ще раз на 2.','5':'Ти додав 2 і 3. А треба 2 · 2 · 2.'}},
+ {q:'Обчисли 5³.',ans:125,hints:['5 · 5 · 5.','5 · 5 = 25, а 25 · 5 = ?'],sol:'5³ = 5 · 5 · 5 = 25 · 5 = <b>125</b>.',trap:{'15':'5³ — це не 5 · 3, а 5 · 5 · 5.','25':'Це 5². Помнож ще раз на 5.'}},
+ {q:'Обчисли 10³.',ans:1000,hints:['10 · 10 · 10.','Скільки нулів у відповіді? Стільки, скільки множників 10.'],sol:'10³ = 10 · 10 · 10 = <b>1000</b> — одиниця і три нулі.',trap:{'30':'10³ — це 10 · 10 · 10, а не 10 · 3.','100':'Це 10². Помнож ще на 10.'}},
+ {q:'Обчисли 2 · 3³.',ans:54,hints:['Спочатку піднось до степеня, потім множ.','3³ = 27. Тепер 2 · 27.'],sol:'Спочатку 3³ = 27, потім 2 · 27 = <b>54</b>.',trap:{'216':'Ти спочатку помножив 2 · 3 = 6, а потім 6³. Але степінь виконується першим: 3³ = 27, потім 2 · 27.','18':'3³ = 3 · 3 · 3 = 27, а не 3 · 3.','12':'3³ — це не 3 · 3 = 9 і не 3 + 3. Це 27.'}},
+ {q:'Що означає запис <i>a</i>³?',opts:['<i>a</i> · <i>a</i> · <i>a</i>','3 · <i>a</i>','<i>a</i> + <i>a</i> + <i>a</i>','<i>a</i> · 3 · <i>a</i>'],ans:0,hints:['Маленька 3 вгорі показує, скільки разів <i>a</i> множиться само на себе.'],sol:'<i>a</i>³ = <i>a</i> · <i>a</i> · <i>a</i>. А 3<i>a</i> = <i>a</i> + <i>a</i> + <i>a</i> — це інше!'},
+ {q:'Яке число більше: 3³ чи 5²?',opts:['3³','5²','Вони рівні'],ans:0,hints:['Обчисли обидва числа окремо.','3³ = 27, 5² = 25.'],sol:'3³ = 27, 5² = 25. 27 > 25, тому більше <b>3³</b>.'}
+]};
+/* ===== §18: завдання уроків ===== */
+Object.assign(LQ,{
+'kv-1':[
+ {q:'Обчисли 7².',ans:49,hints:['7² = 7 · 7.','Згадай таблицю множення на 7.'],sol:'7² = 7 · 7 = <b>49</b>.',trap:{'14':'7² — це не 7 · 2! Число 7 множимо саме на себе: 7 · 7.','9':'Не додавай 7 і 2. Треба 7 · 7.'}},
+ {q:'Чи правильно записано рівність 25² = 25 · 2?',opts:['Так','Ні'],ans:1,hints:['Що означає маленька двійка вгорі?','Квадрат — це число, помножене саме на себе.'],sol:'Ні. 25² = 25 · 25 = 625, а 25 · 2 = 50.'},
+ {q:'Як записати у вигляді квадрата добуток <i>m</i> · <i>m</i>?',opts:['<i>m</i>²','2<i>m</i>','<i>m</i> + <i>m</i>','<i>m</i>³'],ans:0,hints:['Скільки однакових множників у добутку?'],sol:'Два однакові множники <i>m</i> · <i>m</i> = <b><i>m</i>²</b>.'},
+ {q:'Обчисли 12².',ans:144,hints:['12² = 12 · 12.','12 · 12 = 12 · 10 + 12 · 2 = 120 + 24.'],sol:'12² = 12 · 12 = <b>144</b>.',trap:{'24':'12² — це не 12 · 2, а 12 · 12.','14':'Не додавай 2 — множ 12 саме на себе.'}},
+ {q:'Знайди число <i>c</i>, якщо <i>c</i>² = 36.',ans:6,hints:['Шукай число, яке, помножене саме на себе, дає 36.','Подивись у таблицю 38: який квадрат дорівнює 36?'],sol:'6² = 6 · 6 = 36, отже <i>c</i> = <b>6</b>.',trap:{'18':'Не ділі на 2! 18 · 18 = 324, а не 36. Шукай число, яке на себе дає 36.','72':'Тут треба знайти саме число, а не помножити 36 на 2.'}},
+ {q:'Як прочитати вираз 86²?',opts:['вісімдесят шість у квадраті','вісімдесят шість помножити на два','вісімдесят шість у кубі','вісімсот шістдесят два'],ans:0,hints:['Маленька 2 вгорі — це «у квадраті».'],sol:'86² читають «вісімдесят шість у квадраті» або «квадрат числа 86».'}
+],
+'kv-2':[
+ {q:'Обчисли 2³.',ans:8,hints:['2³ = 2 · 2 · 2.','2 · 2 = 4, потім 4 · 2.'],sol:'2³ = 2 · 2 · 2 = <b>8</b>.',trap:{'6':'2³ — це не 2 · 3! Число 2 беремо множником тричі: 2 · 2 · 2.','4':'Це 2². Для куба помнож ще раз на 2.','5':'Не додавай 2 і 3. Треба 2 · 2 · 2.'}},
+ {q:'Обчисли 5³.',ans:125,hints:['5³ = 5 · 5 · 5.','5 · 5 = 25, а 25 · 5 = ?'],sol:'5³ = 5 · 5 · 5 = 25 · 5 = <b>125</b>.',trap:{'15':'5³ — це не 5 · 3, а 5 · 5 · 5.','25':'Це 5². Помнож ще раз на 5.'}},
+ {q:'Чи правильно записано рівність 10³ = 10 · 10 · 10?',opts:['Так','Ні'],ans:0,hints:['Скільки множників означає маленька трійка?'],sol:'Так. 10³ = 10 · 10 · 10 = 1000.'},
+ {q:'Як записати у вигляді куба добуток <i>c</i> · <i>c</i> · <i>c</i>?',opts:['<i>c</i>³','3<i>c</i>','<i>c</i>²','<i>c</i> + <i>c</i> + <i>c</i>'],ans:0,hints:['Три однакові множники — це куб.'],sol:'<i>c</i> · <i>c</i> · <i>c</i> = <b><i>c</i>³</b>. А 3<i>c</i> = <i>c</i> + <i>c</i> + <i>c</i> — це інше!'},
+ {q:'Знайди число <i>c</i>, якщо <i>c</i>³ = 64.',ans:4,hints:['Шукай число, яке, взяте множником тричі, дає 64.','Подивись у таблицю кубів: 3³ = 27, 4³ = ?'],sol:'4³ = 4 · 4 · 4 = 64, отже <i>c</i> = <b>4</b>.',trap:{'8':'8 · 8 = 64 — це квадрат. А нам потрібен куб: 4 · 4 · 4 = 64.'}},
+ {q:'Обчисли 20³.',ans:8000,hints:['20³ = 20 · 20 · 20.','20 · 20 = 400, а 400 · 20 = ?'],sol:'20³ = 20 · 20 · 20 = 400 · 20 = <b>8000</b>.',trap:{'60':'20³ — це не 20 · 3, а 20 · 20 · 20.','400':'Це 20². Помнож ще на 20.','800':'Перевір: 400 · 20 = 8000.'}}
+],
+'kv-3':[
+ {q:'Порівняй 4² і 3³.',opts:['4² &gt; 3³','4² &lt; 3³','4² = 3³'],ans:1,hints:['Обчисли кожен вираз окремо.','4² = 16, 3³ = 27.'],sol:'4² = 16, 3³ = 27. 16 &lt; 27, тому <b>4² &lt; 3³</b>.'},
+ {q:'Порівняй 5³ і 150.',opts:['5³ &gt; 150','5³ &lt; 150','5³ = 150'],ans:1,hints:['Обчисли 5³.','5³ = 125.'],sol:'5³ = 125, а 125 &lt; 150, тому <b>5³ &lt; 150</b>.'},
+ {q:'Порівняй 9² і 5³.',opts:['9² &gt; 5³','9² &lt; 5³','9² = 5³'],ans:1,hints:['Обчисли обидва вирази.','9² = 81, 5³ = 125.'],sol:'9² = 81, 5³ = 125. 81 &lt; 125, тому <b>9² &lt; 5³</b>.'},
+ {q:'Скориставшись таблицею, знайди <i>a</i>, якщо <i>a</i>² = 49.',ans:7,hints:['Знайди 49 у рядку квадратів таблиці 38.','Яке число на себе дає 49?'],sol:'7² = 49, отже <i>a</i> = <b>7</b>.',trap:{'24.5':'Не ділі на 2! Шукай число, яке на себе дає 49.'}},
+ {q:'Обчисли 6³.',ans:216,hints:['6 · 6 · 6.','6 · 6 = 36, 36 · 6 = ?'],sol:'6³ = 6 · 6 · 6 = 36 · 6 = <b>216</b>.',trap:{'18':'6³ — це не 6 · 3.','36':'Це 6². Помнож ще на 6.'}},
+ {q:'Порівняй 100² і 10³.',opts:['100² &gt; 10³','100² &lt; 10³','100² = 10³'],ans:0,hints:['100² = 100 · 100, 10³ = 10 · 10 · 10.','100² = 10 000, 10³ = 1000.'],sol:'100² = 10 000, 10³ = 1000, тому <b>100² &gt; 10³</b>.'}
+],
+'kv-4':[
+ {q:'Обчисли 2 · 3².',ans:18,hints:['Спочатку квадрат, потім множення.','3² = 9. Тепер 2 · 9.'],sol:'3² = 9; 2 · 9 = <b>18</b>.',trap:{'36':'Ти спочатку помножив 2 · 3 = 6, а потім 6². Але квадрат виконують першим: 3² = 9, потім 2 · 9.','12':'3² = 3 · 3 = 9, а не 3 · 2.'}},
+ {q:'Обчисли 10² − 4³.',ans:36,hints:['Обчисли спочатку квадрат і куб.','10² = 100, 4³ = 64.'],sol:'10² = 100; 4³ = 64; 100 − 64 = <b>36</b>.',trap:{'8':'10² — це 100, а 4³ — це 64, не 20 і 12.'}},
+ {q:'Обчисли 5 + 2³ · 3.',ans:29,hints:['Порядок: куб → множення → додавання.','2³ = 8, 8 · 3 = 24.'],sol:'2³ = 8; 8 · 3 = 24; 5 + 24 = <b>29</b>.',trap:{'39':'Ти спочатку додав 5 + 8. Але множення виконують раніше за додавання: 8 · 3 = 24, потім 5 + 24.','23':'2³ = 8, а не 6. Тоді 8 · 3 = 24, і 5 + 24 = 29.'}},
+ {q:'Обчисли (2 + 3)².',ans:25,hints:['Спочатку дія в дужках.','2 + 3 = 5. Тепер 5².'],sol:'2 + 3 = 5; 5² = <b>25</b>.',trap:{'13':'Це сума квадратів 2² + 3². А тут квадрат суми: спочатку 2 + 3 = 5, потім 5².','10':'5² = 5 · 5 = 25, а не 5 · 2.'}},
+ {q:'Розв’яжи рівняння: 3³ + <i>x</i> = 40.',ans:13,hints:['Спочатку обчисли 3³.','3³ = 27, тож 27 + x = 40. Невідомий доданок: x = 40 − 27.'],sol:'3³ = 27; 27 + <i>x</i> = 40; <i>x</i> = 40 − 27 = <b>13</b>.',trap:{'31':'3³ = 27, а не 9. Тоді x = 40 − 27 = 13.','67':'Невідомий доданок знаходять відніманням: x = 40 − 27.'}},
+ {q:'Як записати вираз «сума квадрата числа 4 і числа 9»?',opts:['4² + 9','(4 + 9)²','4 · 2 + 9','4² + 9²'],ans:0,hints:['«Квадрат числа 4» — це 4². До нього додаємо число 9.'],sol:'Сума квадрата числа 4 і числа 9: <b>4² + 9</b> = 16 + 9 = 25.'}
+]});
+const NEXT={'kv-1':'kv-2','kv-2':'kv-3','kv-3':'kv-4','kv-4':'trenazher','urok-1':'urok-2','urok-2':'urok-3','urok-3':'urok-4','urok-4':'urok-5','urok-5':'trenazher'};
+Object.entries(LQ).forEach(([id,qs])=>quiz($('#q-'+id),qs,{onEnd:res=>{const sum=res.reduce((a,b)=>a+b,0),r=sum/qs.length,st=r>=.9?3:r>=.6?2:sum>0?1:0;
+ const old=S.lessons[id]||{stars:0};S.lessons[id]={stars:Math.max(old.stars,st),last:sum};save();updHome();
+ bot.say(st===3?'Усі зірочки твої! Переходь до наступного уроку.':st===2?'Добре! Можеш пройти ще раз, щоб отримати три зірки.':'Спробуй ще раз — прочитай пояснення і використай підказки.',st>=2?'wow':'think');
+ return `<div class="res"><div class="stars" aria-label="${st} зірки з 3">${starStr(st)}</div><div class="big">${fmt(sum)} з ${qs.length}</div><p>${st===3?'Відмінно! Ти все зрозумів.':st===2?'Добре! Ще трохи — і буде ідеально.':'Нічого страшного. Перечитай пояснення і спробуй ще раз.'}</p>
+  <div class="row" style="justify-content:center"><button type="button" class="btn again">Пройти ще раз</button><a class="btn pri" href="#${NEXT[id]}">Далі: ${NEXT[id]==='trenazher'?'тренажер':'урок '+NEXT[id].slice(-1)}</a></div></div>`},
+ after:(root,restart)=>{$('.again',root).onclick=restart}}));
+
+/* ---------- Тренажер ---------- */
+const U=['см','дм','м'];
+const GEN={
+ vol:h=>{if(Math.random()<.4){const a=rnd(2,h?12:6),u=pick(U);return{q:`Знайди об’єм куба з ребром ${a} ${u}.`,ans:a**3,unit:u+'³',hints:['Об’єм куба: V = a³ = a · a · a.',`V = ${a} · ${a} · ${a}. Спочатку ${a} · ${a} = ${a*a}.`],sol:`V = ${a} · ${a} · ${a} = ${a*a} · ${a} = <b>${fmt(a**3)} ${u}³</b>`,trap:{[3*a]:`${a}³ — це не ${a} · 3, а ${a} · ${a} · ${a}.`,[a*a]:`Це ${a}². Помнож ще раз на ${a}.`,[6*a*a]:'Це площа поверхні. А потрібен об’єм.'}}}
+  const a=rnd(2,h?15:8),b=rnd(2,h?10:6),c=rnd(2,h?10:5),u=pick(U),box=Math.random()<.3;
+  return{q:box?`Скільки кубиків з ребром 1 ${u} вміститься в коробку ${a} ${u} × ${b} ${u} × ${c} ${u}?`:`Знайди об’єм прямокутного паралелепіпеда з вимірами ${a} ${u}, ${b} ${u} і ${c} ${u}.`,ans:a*b*c,unit:box?'':u+'³',
+  hints:['Об’єм: <b>V = a · b · c</b> — перемнож три виміри.',`В одному шарі ${a} · ${b} = ${a*b}. Шарів — ${c}.`],sol:`V = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${fmt(a*b*c)}${box?'':' '+u+'³'}</b>`,
+  trap:{[a+b+c]:'Ти додав виміри. Для об’єму їх треба перемножити.',[2*(a*b+b*c+a*c)]:'Це площа поверхні. А потрібен об’єм.',[a*b]:'Це лише один шар. Помнож ще на висоту.'}}},
+ surf:h=>{if(Math.random()<.4){const a=rnd(2,h?12:6),u=pick(U);return{q:`Знайди площу поверхні куба з ребром ${a} ${u}.`,ans:6*a*a,unit:u+'²',hints:['У куба 6 однакових граней: S = 6 · a².',`Площа однієї грані: ${a} · ${a} = ${a*a}.`],sol:`S = 6 · ${a} · ${a} = 6 · ${a*a} = <b>${fmt(6*a*a)} ${u}²</b>`,trap:{[a*a]:'Це площа лише однієї грані. А граней 6.',[a**3]:'Це об’єм. А потрібна площа поверхні.',[4*a*a]:'Граней у куба 6, а не 4.'}}}
+  const a=rnd(2,h?12:7),b=rnd(1,h?9:5),c=rnd(1,h?9:5),u=pick(U),s=a*b+b*c+a*c;
+  return{q:`Знайди площу поверхні прямокутного паралелепіпеда з вимірами ${a} ${u}, ${b} ${u} і ${c} ${u}.`,ans:2*s,unit:u+'²',hints:['S = 2 · (a·b + b·c + a·c).',`a·b = ${a*b}, b·c = ${b*c}, a·c = ${a*c}. Додай і помнож на 2.`],
+  sol:`S = 2 · (${a*b} + ${b*c} + ${a*c}) = 2 · ${s} = <b>${fmt(2*s)} ${u}²</b>`,trap:{[s]:'Кожна грань має пару! Помнож суму на 2.',[a*b*c]:'Це об’єм. А потрібна площа поверхні.'}}},
+ edge:h=>{const u=pick(U);if(Math.random()<.4){const a=rnd(2,h?25:10);return{q:`Знайди суму довжин усіх ребер куба з ребром ${a} ${u}.`,ans:12*a,unit:u,hints:['Скільки ребер у куба?',`У куба 12 рівних ребер: 12 · ${a}.`],sol:`L = 12 · ${a} = <b>${12*a} ${u}</b>`,trap:{[4*a]:'Ти порахував 4 ребра, а їх 12.',[8*a]:'Ти порахував 8 ребер, а їх 12.',[6*a]:'6 — це грані. Ребер 12.'}}}
+  const a=rnd(2,h?20:9),b=rnd(1,h?15:7),c=rnd(1,h?15:7);
+  if(h&&Math.random()<.4){const L=4*(a+b+c);return{q:`Сума довжин усіх ребер прямокутного паралелепіпеда — ${L} ${u}. Довжина ${a} ${u}, ширина ${b} ${u}. Знайди висоту.`,ans:c,unit:u,hints:['L = 4 · (a + b + c). Тож a + b + c = L : 4.',`a + b + c = ${L} : 4 = ${L/4}. Відніми ${a} і ${b}.`],sol:`a + b + c = ${L} : 4 = ${L/4}; c = ${L/4} − ${a} − ${b} = <b>${c} ${u}</b>`,trap:{[L-a-b]:'Спершу поділи суму на 4: кожного виміру по 4 ребра.'}}}
+  return{q:`Знайди суму довжин усіх ребер прямокутного паралелепіпеда з вимірами ${a} ${u}, ${b} ${u} і ${c} ${u}.`,ans:4*(a+b+c),unit:u,hints:['Ребер кожного виміру — по 4: L = 4 · (a + b + c).',`a + b + c = ${a+b+c}.`],sol:`L = 4 · (${a} + ${b} + ${c}) = 4 · ${a+b+c} = <b>${4*(a+b+c)} ${u}</b>`,trap:{[a+b+c]:'Ти знайшов лише 3 ребра. Кожного виміру — по 4 ребра.',[2*(a+b+c)]:'Кожного виміру 4 ребра, а не 2.'}}},
+ pow:h=>{if(!h||Math.random()<.4){const n=rnd(1,10);return{q:`Обчисли ${n}³.`,ans:n**3,hints:[`${n}³ = ${n} · ${n} · ${n}.`,`${n} · ${n} = ${n*n}. Помнож ще на ${n}.`],sol:`${n}³ = ${n} · ${n} · ${n} = <b>${fmt(n**3)}</b>`,trap:{[3*n]:`${n}³ — це не ${n} · 3! Множимо ${n} само на себе тричі.`,[n*n]:`Це ${n}². Помнож ще раз на ${n}.`,[n+3]:'Не додавай 3, а множ число само на себе тричі.'}}}
+  const t=rnd(0,2),n=rnd(2,6),m=rnd(2,5),k=rnd(2,5);
+  if(t===0)return{q:`Обчисли ${k} · ${n}³.`,ans:k*n**3,hints:['Спочатку степінь, потім множення.',`${n}³ = ${n**3}. Тепер ${k} · ${n**3}.`],sol:`${n}³ = ${n**3}; ${k} · ${n**3} = <b>${fmt(k*n**3)}</b>`,trap:{[(k*n)**3]:`Степінь виконується першим: спочатку ${n}³, а потім множення на ${k}.`}};
+  if(t===1)return{q:`Обчисли ${n}³ + ${m}³.`,ans:n**3+m**3,hints:['Обчисли кожен куб окремо.',`${n}³ = ${n**3}, ${m}³ = ${m**3}.`],sol:`${n**3} + ${m**3} = <b>${fmt(n**3+m**3)}</b>`,trap:{[(n+m)**3]:'Не можна спочатку додати, а потім підносити до куба. Обчисли кожен куб окремо.'}};
+  const N=n+2;return{q:`Обчисли ${N}³ − ${m}².`,ans:N**3-m*m,hints:['Спочатку обчисли степені.',`${N}³ = ${N**3}, ${m}² = ${m*m}.`],sol:`${N**3} − ${m*m} = <b>${fmt(N**3-m*m)}</b>`,trap:{[3*N-2*m]:'³ і ² — це не множення на 3 і 2. Це степені!'}}},
+ unit:h=>{const x=rnd(2,h?75:9),t=rnd(0,h?4:2);
+  const T=[[`${x} дм³ = … л`,x,'л','1 дм³ = 1 л.',`${x} дм³ = <b>${x} л</b>`,{[x*1000]:'1 дм³ — це рівно 1 літр, нічого множити не треба.'}],
+   [`${x} м³ = … дм³`,x*1000,'дм³','1 м³ = 1000 дм³.',`${x} · 1000 = <b>${fmt(x*1000)} дм³</b>`,{[x*10]:'1 м = 10 дм, але 1 м³ = 10 · 10 · 10 = 1000 дм³.',[x*100]:'Для кубічних одиниць 10 множимо тричі: 1000.'}],
+   [`${x} л = … дм³`,x,'дм³','1 л = 1 дм³.',`${x} л = <b>${x} дм³</b>`,{}],
+   [`${x} дм³ = … см³`,x*1000,'см³','1 дм³ = 10 · 10 · 10 см³ = 1000 см³.',`${x} · 1000 = <b>${fmt(x*1000)} см³</b>`,{[x*10]:'1 дм³ = 10 · 10 · 10 = 1000 см³.',[x*100]:'1 дм³ = 1000 см³, а не 100.'}],
+   [`${x*1000} см³ = … л`,x,'л','1 л = 1 дм³ = 1000 см³.',`${fmt(x*1000)} : 1000 = <b>${x} л</b>`,{[x*1000]:'Поділи на 1000: в 1 літрі 1000 см³.'}]][t];
+  return{q:'Переведи: '+T[0],ans:T[1],unit:T[2],hints:[T[3],'Зазирни в таблицю одиниць в уроці 3.'],sol:T[4],trap:T[5]}},
+ miss:h=>{const a=rnd(2,h?12:8),b=rnd(2,h?9:6),c=rnd(2,h?9:6),u=pick(U),V=a*b*c;
+  return{q:`Об’єм прямокутного паралелепіпеда — ${fmt(V)} ${u}³. Довжина ${a} ${u}, ширина ${b} ${u}. Знайди висоту.`,ans:c,unit:u,hints:['V = a · b · c, тому c = V : (a · b).',`a · b = ${a*b}. Тепер ${V} : ${a*b}.`],sol:`c = ${fmt(V)} : (${a} · ${b}) = ${fmt(V)} : ${a*b} = <b>${c} ${u}</b>`,trap:{[V-a-b]:'Не віднімай, а ділі: c = V : (a · b).',[V/a]:'Треба ділити на добуток a · b, а не лише на a.'}}}
+};
+/* ===== §18: генератори тренажера ===== */
+const P2=n=>n+'²',P3=n=>n+'³';
+Object.assign(GEN,{
+ sq:h=>{const n=h?rnd(11,25):rnd(2,10);return{q:`Обчисли ${P2(n)}.`,ans:n*n,hints:[`${P2(n)} = ${n} · ${n}.`,h?`Множ частинами: ${n} · ${n} = ${n} · ${n-n%10} + ${n} · ${n%10}.`:'Згадай таблицю множення або таблицю 38.'],sol:`${P2(n)} = ${n} · ${n} = <b>${fmt(n*n)}</b>`,trap:{[2*n]:`${P2(n)} — це не ${n} · 2, а ${n} · ${n}.`,[n+2]:`Не додавай 2 — множ ${n} саме на себе.`}}},
+ cube:h=>{const n=h?pick([11,12,15,20,30,40,50,100]):rnd(1,10);return{q:`Обчисли ${P3(n)}.`,ans:n**3,hints:[`${P3(n)} = ${n} · ${n} · ${n}.`,`${n} · ${n} = ${n*n}. Тепер ${n*n} · ${n}.`],sol:`${P3(n)} = ${n} · ${n} · ${n} = ${n*n} · ${n} = <b>${fmt(n**3)}</b>`,trap:{[3*n]:`${P3(n)} — це не ${n} · 3! Беремо ${n} множником тричі.`,[n*n]:`Це ${P2(n)}. Помнож ще раз на ${n}.`,[n+3]:'Не додавай 3, а множ число саме на себе тричі.'}}},
+ root:h=>{const p=pick([2,3]),a=h?(p===2?rnd(10,20):pick([10,20,30])):rnd(2,9),N=a**p,f=p===2?P2:P3;return{q:`Знайди число <i>a</i>, якщо <i>a</i>${p===2?'²':'³'} = ${fmt(N)}.`,ans:a,hints:[`Шукай число, яке ${p===2?'помножене саме на себе':'взяте множником тричі'} дає ${fmt(N)}.`,h?'Спробуй числа, що закінчуються нулем, або перевір множенням.':'Скористайся таблицею 38.'],sol:`${f(a)} = ${pex([a,p])} = ${fmt(N)}, отже <i>a</i> = <b>${a}</b>`,trap:{[N/p]:`Не ділі на ${p}! Шукай число, яке ${p===2?'на себе':'тричі на себе'} множиться.`}}},
+ cmp:h=>{let A,B;do{A=[rnd(1,h?12:9),pick([2,3])];B=[rnd(1,h?12:9),pick([2,3])]}while(A[0]===B[0]&&A[1]===B[1]);const a=pv(A),b=pv(B),x=pw(...A),y=pw(...B);
+  return{q:`Порівняй ${x} і ${y}.`,opts:[`${x} &gt; ${y}`,`${x} &lt; ${y}`,`${x} = ${y}`],ans:a>b?0:a<b?1:2,hints:['Спочатку обчисли кожен вираз окремо.',`${x} = ${fmt(a)}.`],sol:`${x} = ${fmt(a)}, ${y} = ${fmt(b)}, тому <b>${x} ${a>b?'&gt;':a<b?'&lt;':'='} ${y}</b>.`}},
+ ord:h=>{const t=rnd(0,h?6:3);let q,a,st,tr={};
+  if(t===0){const k=rnd(2,6),n=rnd(2,9);q=`${k} · ${P2(n)}`;a=k*n*n;st=[`${P2(n)} = ${n*n}`,`${k} · ${n*n} = ${a}`];tr[(k*n)**2]='Спочатку квадрат, потім множення.'}
+  else if(t===1){const n=rnd(2,5),A=n**3+rnd(5,80);q=`${A} − ${P3(n)}`;a=A-n**3;st=[`${P3(n)} = ${n**3}`,`${A} − ${n**3} = ${a}`];tr[A-3*n]=`${P3(n)} — це ${n**3}, а не ${3*n}.`}
+  else if(t===2){const n=rnd(2,9),m=rnd(2,5);q=`${P2(n)} + ${P3(m)}`;a=n*n+m**3;st=[`${P2(n)} = ${n*n}`,`${P3(m)} = ${m**3}`,`${n*n} + ${m**3} = ${a}`];tr[2*n+3*m]='² і ³ — це не множення на 2 і 3, а квадрат і куб.'}
+  else if(t===3){const n=rnd(2,6),k=rnd(2,5),A=n*n*k+rnd(5,60);q=`${A} − ${P2(n)} · ${k}`;a=A-n*n*k;st=[`${P2(n)} = ${n*n}`,`${n*n} · ${k} = ${n*n*k}`,`${A} − ${n*n*k} = ${a}`];tr[(A-n*n)*k]='Множення виконують раніше за віднімання.'}
+  else if(t===4){const x=rnd(1,9),y=rnd(1,9);q=`(${x} + ${y})²`;a=(x+y)**2;st=[`${x} + ${y} = ${x+y}`,`${P2(x+y)} = ${a}`];tr[x*x+y*y]='Це сума квадратів. А тут квадрат суми: спочатку дужки.'}
+  else if(t===5){const n=rnd(2,6),A=rnd(10,90);q=`${A} + ${P3(n)} : ${n}`;a=A+n*n;st=[`${P3(n)} = ${n**3}`,`${n**3} : ${n} = ${n*n}`,`${A} + ${n*n} = ${a}`];tr[(A+n**3)/n]='Ділення виконують раніше за додавання.'}
+  else{const n=rnd(2,7),k=rnd(2,5),A=n*n+rnd(3,40);q=`(${A} − ${P2(n)}) · ${k}`;a=(A-n*n)*k;st=[`${P2(n)} = ${n*n}`,`${A} − ${n*n} = ${A-n*n}`,`${A-n*n} · ${k} = ${a}`];tr[A-n*n*k]='Спочатку дія в дужках, потім множення.'}
+  return{q:`Обчисли: ${q}.`,ans:a,hints:['Порядок: дужки → квадрати й куби → множення й ділення → додавання й віднімання.',`Перша дія: ${st[0]}.`],sol:st.join('; ')+` → <b>${fmt(a)}</b>`,trap:tr}},
+ eq:h=>{const t=rnd(0,h?3:1),n=rnd(2,h?6:4);let q,a,s;
+  if(t===0){const p=pick([2,3]),v=n**p,x=rnd(2,40);q=`${pw(n,p)} + <i>x</i> = ${v+x}`;a=x;s=`${pw(n,p)} = ${v}; ${v} + x = ${v+x}; x = ${v+x} − ${v} = <b>${x}</b>`}
+  else if(t===1){const v=n*n,x=rnd(2,40),N=v+x;q=`${N} − <i>x</i> = ${P2(n)}`;a=x;s=`${P2(n)} = ${v}; ${N} − x = ${v}; x = ${N} − ${v} = <b>${x}</b>`}
+  else if(t===2){const v=n**3,x=rnd(2,9);q=`${P3(n)} · <i>x</i> = ${v*x}`;a=x;s=`${P3(n)} = ${v}; ${v} · x = ${v*x}; x = ${v*x} : ${v} = <b>${x}</b>`}
+  else{const v=n*n,k=rnd(2,30);q=`<i>x</i> − ${P2(n)} = ${k}`;a=k+v;s=`${P2(n)} = ${v}; x − ${v} = ${k}; x = ${k} + ${v} = <b>${a}</b>`}
+  return{q:`Розв’яжи рівняння: ${q}.`,ans:a,hints:['Спочатку обчисли квадрат чи куб.','Потім знайди невідоме: доданок — відніманням, множник — діленням, зменшуване — додаванням.'],sol:s}},
+ words:h=>{const t=rnd(0,h?5:3),x=rnd(2,9),y=rnd(2,9);let w,e,a;
+  if(t===0){w=`сума квадрата числа ${x} і числа ${y}`;e=`${P2(x)} + ${y}`;a=x*x+y}
+  else if(t===1){const m=rnd(2,5),z=rnd(1,Math.min(9,m**3-1));w=`різниця куба числа ${m} і числа ${z}`;e=`${P3(m)} − ${z}`;a=m**3-z}
+  else if(t===2){w=`добуток числа ${y} і квадрата числа ${x}`;e=`${y} · ${P2(x)}`;a=y*x*x}
+  else if(t===3){w=`частка куба числа ${x} і числа ${x}`;e=`${P3(x)} : ${x}`;a=x*x}
+  else if(t===4){w=`квадрат суми чисел ${x} і ${y}`;e=`(${x} + ${y})²`;a=(x+y)**2}
+  else{w=`сума квадратів чисел ${x} і ${y}`;e=`${P2(x)} + ${P2(y)}`;a=x*x+y*y}
+  return{q:`Запиши вираз і обчисли його значення: ${w}.`,ans:a,hints:[`Вираз: ${e}.`,'Спочатку квадрати й куби, потім інші дії.'],sol:`${e} = <b>${fmt(a)}</b>`}},
+ digit:h=>{const N=rnd(11,h?99999:999),p=pick([2,3]),d=N%10,r=(d**p)%10;return{q:`Якою цифрою закінчується число ${fmt(N)}${p===2?'²':'³'}?`,ans:r,hints:['Остання цифра результату залежить лише від останньої цифри числа.',`Подивись, чим закінчується ${pw(d,p)} = ${d**p}.`],sol:`${pw(d,p)} = ${d**p}, тому ${fmt(N)}${p===2?'²':'³'} закінчується цифрою <b>${r}</b>.`}}
+});
+let trLvl=0,streak=0;
+if(FOCUS)$$('#trTopics label.geo input').forEach(i=>i.checked=false);else $$('#trTopics label.fo input').forEach(i=>i.checked=false);
+function trNext(){const on=$$('#trTopics input:checked').map(i=>i.value);const tp=on.length?pick(on):(FOCUS?'sq':'vol');const q=GEN[tp](trLvl);
+ quiz($('#trBox'),[q],{single:true,onAnswer:p=>{S.tr.solved++;if(p===1){streak++;if(streak===5)bot.say('Серія з 5! Ти справжній чемпіон кубиків!','wow')}else streak=0;S.tr.best=Math.max(S.tr.best,streak);save();trStats()},onEnd:()=>'',after:()=>trNext()})}
+function trStats(){$('#tSolved').textContent=S.tr.solved;$('#tStreak').textContent=streak;$('#tBest').textContent=S.tr.best;updHome()}
+$$('.lvl').forEach(b=>b.onclick=()=>{trLvl=+b.dataset.l;$$('.lvl').forEach(x=>x.classList.toggle('on',x===b));trNext()});
+$('#trTopics').addEventListener('change',()=>{if(!$$('#trTopics input:checked').length)$(FOCUS?'#trTopics label.fo input':'#trTopics input').checked=true;trNext()});
+trStats();trNext();
+
+/* ---------- Тест ---------- */
+const TEST=[
+ {q:'Скільки ребер у прямокутного паралелепіпеда?',opts:['6','8','12','24'],ans:2,hints:['Ребро — відрізок, де зустрічаються дві грані.','4 внизу, 4 вгорі і 4 вертикальні.'],sol:'4 + 4 + 4 = 12 ребер.',key:'12'},
+ {q:'Обчисли 4³.',ans:64,hints:['4³ = 4 · 4 · 4.','4 · 4 = 16. Помнож на 4.'],sol:'4³ = 4 · 4 · 4 = 16 · 4 = <b>64</b>.',trap:{'12':'4³ — це не 4 · 3, а 4 · 4 · 4.','16':'Це 4². Помнож ще на 4.'}},
+ {q:'Знайди об’єм прямокутного паралелепіпеда з вимірами 6 см, 4 см і 5 см.',ans:120,unit:'см³',hints:['V = a · b · c.','6 · 4 = 24. Помнож на 5.'],sol:'V = 6 · 4 · 5 = 24 · 5 = <b>120 см³</b>.',trap:{'15':'Ти додав виміри. Їх треба перемножити.','148':'Це площа поверхні. А потрібен об’єм.'}},
+ {q:'Знайди площу поверхні куба з ребром 2 дм.',ans:24,unit:'дм²',hints:['S = 6 · a².','Площа однієї грані: 2 · 2 = 4.'],sol:'S = 6 · 2 · 2 = 6 · 4 = <b>24 дм²</b>.',trap:{'8':'8 — це об’єм куба (2³). А потрібна площа поверхні.','4':'Це площа однієї грані. Граней 6.','12':'Це 6 · 2. А площа грані — 2 · 2 = 4.'}},
+ {q:'Яка з фігур — розгортка куба?',nets:true,opts:[netSvg(NETS[5].c),netSvg(NETS[6].c),netSvg(NETS[3].c)],ans:1,hints:['Шукай фігуру без ряду з 5 квадратів і без двох «кришок».','Дві смуги по 3 квадрати зі зсувом складаються в куб.'],sol:'Варіант 2. У варіанті 1 два квадрати стануть кришкою, у варіанті 3 п’ять квадратів в ряд.',key:'варіант 2'},
+ {q:'Скільки літрів води вміститься в посудину-куб з ребром 3 дм?',ans:27,unit:'л',hints:['Знайди об’єм куба в дм³: V = a³.','3³ = 27 дм³, а 1 дм³ = 1 л.'],sol:'V = 3 · 3 · 3 = 27 дм³ = <b>27 л</b>.',trap:{'9':'Це площа однієї грані. Потрібен об’єм: 3 · 3 · 3.','54':'Це площа поверхні. Потрібен об’єм.','27000':'27 дм³ — це 27 л, а не 27 000.'}},
+ {q:'Об’єм прямокутного паралелепіпеда — 96 см³. Довжина 8 см, ширина 4 см. Знайди висоту.',ans:3,unit:'см',hints:['V = a · b · c, тому c = V : (a · b).','8 · 4 = 32. Тепер 96 : 32.'],sol:'c = 96 : (8 · 4) = 96 : 32 = <b>3 см</b>.',trap:{'84':'Не віднімай, а ділі: c = V : (a · b).','12':'Ділимо на 8 · 4 = 32, а не лише на 8.'}},
+ {q:'Знайди площу поверхні прямокутного паралелепіпеда з вимірами 5 см, 2 см і 3 см.',ans:62,unit:'см²',hints:['S = 2 · (ab + bc + ac).','5·2 = 10, 2·3 = 6, 5·3 = 15.'],sol:'S = 2 · (10 + 6 + 15) = 2 · 31 = <b>62 см²</b>.',trap:{'31':'Кожна грань має пару. Помнож на 2.','30':'Це об’єм. А потрібна площа поверхні.'}},
+ {q:'Знайди суму довжин усіх ребер прямокутного паралелепіпеда з вимірами 5 см, 3 см і 2 см.',ans:40,unit:'см',hints:['L = 4 · (a + b + c).','5 + 3 + 2 = 10.'],sol:'L = 4 · (5 + 3 + 2) = 4 · 10 = <b>40 см</b>.',trap:{'10':'Кожного виміру — по 4 ребра. Помнож на 4.','20':'Кожного виміру 4 ребра, а не 2.','30':'Це об’єм. А потрібна сума ребер.'}},
+ {q:'Обчисли 1³ + 2³ + 3³.',ans:36,hints:['Обчисли кожен куб окремо.','1³ = 1, 2³ = 8, 3³ = 27.'],sol:'1 + 8 + 27 = <b>36</b>.',trap:{'18':'Не множ на 3, а підноси до куба: 2³ = 2 · 2 · 2.','14':'Це квадрати: 1 + 4 + 9. А потрібні куби.'}},
+ {q:'Скільки кубиків з ребром 1 см вміститься в коробку-куб з ребром 10 см?',ans:1000,hints:['В одному шарі 10 · 10 кубиків.','Шарів 10: 100 · 10.'],sol:'10 · 10 · 10 = <b>1000</b> кубиків.',trap:{'100':'Це лише один шар. Шарів 10.','30':'Треба множити: 10 · 10 · 10.','600':'Це площа поверхні. Питають, скільки поміститься всередину.'}},
+ {q:'Тато робить <b>ящик без кришки</b> з фанери: довжина 6 дм, ширина 4 дм, висота 2 дм. Скільки дм² фанери потрібно?',ans:64,unit:'дм²',hints:['Граней 5: дно, перед, зад і два боки.','Дно: 6 · 4 = 24. Перед і зад: 2 · 6 · 2 = 24. Боки: 2 · 4 · 2 = 16.'],sol:'24 + 24 + 16 = <b>64 дм²</b>.',trap:{'88':'88 — вся поверхня з кришкою. Відніми кришку 6 · 4 = 24.','48':'48 — це об’єм. А потрібна площа фанери.','40':'Не забудь про дно: 6 · 4 = 24.'}}
+];
+const TEST_KV=[
+ {q:'Обчисли 9².',ans:81,hints:['9² = 9 · 9.','Згадай таблицю множення на 9.'],sol:'9² = 9 · 9 = <b>81</b>.',trap:{'18':'9² — це не 9 · 2, а 9 · 9.','11':'Не додавай 2 — множ 9 саме на себе.'}},
+ {q:'Обчисли 3³.',ans:27,hints:['3³ = 3 · 3 · 3.','3 · 3 = 9, а 9 · 3 = ?'],sol:'3³ = 3 · 3 · 3 = 9 · 3 = <b>27</b>.',trap:{'9':'Це 3². Для куба помнож ще раз на 3.','6':'3³ — це не 3 + 3 і не 3 · 2. Це 3 · 3 · 3.'}},
+ {q:'Як прочитати вираз 17³?',opts:['сімнадцять у кубі','сімнадцять помножити на три','сімнадцять у квадраті','сто сімдесят три'],ans:0,hints:['Маленька 3 вгорі — це «у кубі».'],sol:'17³ читають «сімнадцять у кубі» або «куб числа 17».',key:'сімнадцять у кубі'},
+ {q:'Яка рівність правильна?',opts:['6² = 6 · 2','6³ = 6 + 6 + 6','6² = 6 · 6','6³ = 6 · 3'],ans:2,hints:['Квадрат — число, помножене саме на себе.'],sol:'Правильно: <b>6² = 6 · 6</b> = 36. А 6³ = 6 · 6 · 6 = 216.',key:'6² = 6 · 6'},
+ {q:'Знайди число <i>a</i>, якщо <i>a</i>² = 81.',ans:9,hints:['Яке число, помножене саме на себе, дає 81?','Подивись у таблицю 38.'],sol:'9² = 81, отже <i>a</i> = <b>9</b>.',trap:{'40.5':'Не ділі на 2! Шукай число, яке на себе дає 81.'}},
+ {q:'Знайди число <i>c</i>, якщо <i>c</i>³ = 125.',ans:5,hints:['Яке число, взяте множником тричі, дає 125?','Таблиця кубів: 4³ = 64, 5³ = ?'],sol:'5³ = 5 · 5 · 5 = 125, отже <i>c</i> = <b>5</b>.'},
+ {q:'Порівняй 6² і 3³.',opts:['6² &gt; 3³','6² &lt; 3³','6² = 3³'],ans:0,hints:['Обчисли обидва вирази.','6² = 36, 3³ = 27.'],sol:'6² = 36, 3³ = 27. 36 &gt; 27, тому <b>6² &gt; 3³</b>.',key:'6² > 3³'},
+ {q:'Обчисли 4³ + 5².',ans:89,hints:['Обчисли куб і квадрат окремо.','4³ = 64, 5² = 25.'],sol:'4³ = 64; 5² = 25; 64 + 25 = <b>89</b>.',trap:{'22':'4³ = 64, а не 12; 5² = 25, а не 10.'}},
+ {q:'Обчисли 150 − 7² · 2.',ans:52,hints:['Порядок: квадрат → множення → віднімання.','7² = 49; 49 · 2 = 98.'],sol:'7² = 49; 49 · 2 = 98; 150 − 98 = <b>52</b>.',trap:{'202':'Ти спочатку відняв 150 − 49. Але множення виконують раніше за віднімання: 49 · 2 = 98, потім 150 − 98.','122':'7² = 49, а не 14.'}},
+ {q:'Обчисли (3 · 4)² − 100.',ans:44,hints:['Спочатку дія в дужках.','3 · 4 = 12, 12² = 144.'],sol:'3 · 4 = 12; 12² = 144; 144 − 100 = <b>44</b>.',trap:{'-52':'Дужку підносимо до квадрата цілком: (3 · 4)² = 12² = 144.'}},
+ {q:'Розв’яжи рівняння: 2³ · <i>x</i> = 56.',ans:7,hints:['Спочатку обчисли 2³.','2³ = 8, тож 8 · x = 56. Невідомий множник: x = 56 : 8.'],sol:'2³ = 8; 8 · <i>x</i> = 56; <i>x</i> = 56 : 8 = <b>7</b>.',trap:{'9.333333333333334':'2³ = 8, а не 6. Тоді x = 56 : 8 = 7.','48':'Невідомий множник знаходять діленням: x = 56 : 8.'}},
+ {q:'Знайди значення виразу (<i>a</i> + <i>b</i>)², якщо <i>a</i> = 3, <i>b</i> = 4.',ans:49,hints:['Спочатку знайди суму в дужках.','3 + 4 = 7. Тепер 7².'],sol:'(3 + 4)² = 7² = <b>49</b>.',trap:{'25':'Це 3² + 4² — сума квадратів. А тут квадрат суми: (3 + 4)² = 7² = 49.','14':'7² = 7 · 7 = 49, а не 7 · 2.'}}
+];
+const TT=FOCUS?TEST_KV:TEST;
+function testRun(){quiz($('#testBox'),TT,{onEnd:res=>{
+ const sum=res.reduce((a,b)=>a+b,0),n1=res.filter(r=>r===1).length,nh=res.filter(r=>r===.5).length,n0=res.filter(r=>r===0).length;
+ const date=new Date().toLocaleDateString('uk-UA');
+ S.test={score:sum,best:Math.max(sum,S.test?.best||0),date};save();updHome();
+ const txt=`${S.name||'Учень'} (5-Б). Тест «${FOCUS?'Квадрат і куб числа':'Куби та паралелепіпеди'}»: ${fmt(sum)} з 12 балів. Без підказок: ${n1}, з підказкою: ${nh}, помилок: ${n0}. Дата: ${date}.`;
+ bot.say(sum>=10?'Ось це результат! Я тобою пишаюся!':sum>=7?'Гарна робота! Повтори теми, де були помилки.':'Не засмучуйся. Пройди уроки ще раз і потренуйся в тренажері.',sum>=7?'wow':'think');
+ const wrong=TT.map((q,i)=>res[i]<1?`<li><b>№${i+1}.</b> ${q.q}<br><span style="color:var(--mut)">${q.sol}</span></li>`:'').join('');
+ return `<div class="res"><div class="stars">${starStr(sum>=10?3:sum>=7?2:sum>=4?1:0)}</div><div class="big">${fmt(sum)} з 12</div><p>Без підказок: ${n1} · з підказкою: ${nh} · помилок: ${n0}</p><p>${sum>=10?'Чудово! Ти добре розумієш тему.':sum>=7?'Добре! Повтори завдання, де були помилки, — і буде ще краще.':'Нічого страшного! Пройди уроки ще раз і потренуйся в тренажері — усе вийде.'}</p>
+  <div class="row" style="justify-content:center"><button type="button" class="btn pri cp">Скопіювати мій результат</button><button type="button" class="btn again">Пройти ще раз</button></div>
+  <textarea class="copy" readonly aria-label="Текст результату">${esc(txt)}</textarea></div>
+  ${wrong?`<h3>Над чим ще попрацювати</h3><ol class="clean" style="list-style:none;padding:0">${wrong}</ol>`:'<p style="text-align:center"><b>Жодної помилки без підказки — бездоганно!</b></p>'}`},
+ after:(root,restart)=>{$('.again',root).onclick=restart;const ta=$('.copy',root);$('.cp',root).onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(ta.value);b.textContent='Скопійовано!'}catch(_){ta.select();b.textContent='Виділено — натисни Ctrl + C'}}}})}
+testRun();
+
+/* ---------- Головна ---------- */
+function updHome(){$$('[data-st]').forEach(e=>{const l=S.lessons[e.dataset.st];e.textContent=starStr(l?l.stars:0)});
+ $('#stTr').textContent=S.tr.solved?`${S.tr.solved} задач`:'';$('#stTest').textContent=S.test?`${fmt(S.test.best)} з 12`:'';
+ const ids=FOCUS?['kv-1','kv-2','kv-3','kv-4']:['urok-1','urok-2','urok-3','urok-4','urok-5'];const done=ids.filter(i=>S.lessons[i]&&S.lessons[i].stars>0).length;
+ $('#prog').textContent=`Пройдено уроків: ${done} з ${ids.length}`+(S.test?` · Найкращий тест: ${fmt(S.test.best)} з 12`:'');
+ $('#hello').textContent=S.name?`Привіт, ${S.name}! Продовжимо? Ходімо сходинками далі!`:`Привіт! Я Кубик. Ходімо сходинками — від першої до ${FOCUS?'шостої':'сьомої'}!`;
+ let k=0;$$('.stairs .blk').forEach(b=>{if(getComputedStyle(b).display!=='none'){$('.n',b).textContent=++k;b.style.setProperty('--i',k)}})}
+$('#whoI').value=S.name||'';
+$('#whoF').addEventListener('submit',e=>{e.preventDefault();S.name=$('#whoI').value.trim().slice(0,40);save();updHome();bot.say(S.name?`Радий знайомству, ${esc(S.name)}! Почнімо з уроку 1.`:'Почнімо з уроку 1!','wow');location.hash=FOCUS?'kv-1':'urok-1'});
+updHome();
+
+/* ---------- Маршрутизація ---------- */
+const VIEWS=['home','kv-1','kv-2','kv-3','kv-4','urok-1','urok-2','urok-3','urok-4','urok-5','trenazher','test','pamyatka'];
+let first=true;
+const GEO=['urok-1','urok-2','urok-3','urok-4','urok-5'];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';if(FOCUS&&GEO.includes(h)){history.replaceState(null,'','#kv-1');h='kv-1'}
+ $$('.view').forEach(v=>v.classList.toggle('on',v.id===h));$$('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+h;a.classList.toggle('cur',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+ window.scrollTo(0,0);viewers.forEach(w=>w.go());surfDraw();sqDraw();
+ const t=TIPS[h]&&TIPS[h]();if(t){if(first){bot.add(t,'b')}else bot.say(t,'happy')}first=false}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
