@@ -205,9 +205,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="hero">
   <div>
    <h1><span class="geo">Куби, коробки й об’єм: надолужуємо разом</span><span class="fo">Надолужуємо математику разом</span></h1>
-   <p class="lead fo">Уроки за підручником: §18 «Квадрат і куб числа», §19 «Площа прямокутника і квадрата» і §20 «Прямокутний паралелепіпед, куб, піраміда. Об’єми». Обери тему й ходи сходинками: складай фігури з клітинок і кубиків, крути 3D-фігури, розв’язуй завдання з підказками. Якщо щось незрозуміло — тисни на Кубика в кутку.</p>
+   <p class="lead fo">Три теми: квадрат і куб числа, площа прямокутника і квадрата, паралелепіпед, куб, піраміда та об’єми. Обери тему й ходи сходинками: крути 3D-фігури, складай їх з клітинок і кубиків, розв’язуй завдання з підказками. Якщо щось незрозуміло — тисни на Кубика в кутку.</p>
    <p class="lead geo">П’ять коротких уроків, тренажер і тест для 5-Б. Тут можна крутити фігури, складати кубики з паперових розгорток і перевіряти себе. Якщо щось незрозуміло — тисни на Кубика в кутку: він підкаже.</p>
-   <p class="lead" style="font-size:16px">За підручником «Математика. 5 клас» (Н. Тарасенкова, І. Богатирьова та ін.).</p>
    <form class="who" id="whoF"><label class="sr" for="whoI">Твоє ім’я</label><input id="whoI" placeholder="Як тебе звати?" autocomplete="given-name" maxlength="40"><button class="btn pri">Почати</button></form>
    <p class="prog" id="prog"></p>
   </div>
@@ -431,7 +430,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="lhead"><span class="lnum">1</span><div><p class="kick">Урок 1 · §18, с. 150–151 · близько 15 хвилин</p><h1>Квадрат числа</h1><p class="goal">Ти навчишся підносити число до квадрата й не плутати 7² з 7 · 2.</p></div></div>
  <div class="lesson">
   <div class="stage card">
-   <div class="fig"><svg id="sqSvg" role="img" aria-label="Квадрат, складений з клітинок"></svg></div>
+   <div class="fig"><svg id="sqSvg" tabindex="0" role="img" aria-label="Квадрат, складений з плиток"></svg><span class="tipc">Крути мишкою або пальцем</span></div>
    <div class="ctrl"><label class="sl"><span>Число <i>a</i></span><input type="range" id="sqN" min="1" max="10" value="4"><output>4</output></label>
     <div class="row"><button class="btn" id="sqTrap" aria-pressed="false">Порівняй з <i>a</i> · 2</button></div></div>
    <div class="info" id="sqInfo" aria-live="polite"></div>
@@ -487,6 +486,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="row"><button class="btn pred" data-p="l">Ліва</button><button class="btn pred" data-p="eq">Рівні</button><button class="btn pred" data-p="r">Права</button><button class="btn pri" id="balNew">Нова пара</button></div>
    </div>
    <div class="info" id="balInfo" aria-live="polite">Обери, що важче, — і терези покажуть, чи ти правий.</div>
+   <div class="fig" style="min-height:250px;margin-top:12px"><svg id="bal3" tabindex="0" role="img" aria-label="Вирази, складені з кубиків"></svg><span class="tipc" id="bal3c"></span></div>
   </div>
   <div class="txt">
    <p>Для швидких обчислень важливо <b>запам’ятати квадрати й куби одноцифрових чисел</b>. Натисни на стовпчик таблиці — побачиш, як отримали число.</p>
@@ -550,7 +550,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="lhead"><span class="lnum">1</span><div><p class="kick">Урок 1 · §19, с. 156–157 · близько 15 хвилин</p><h1>Що таке площа. Площа прямокутника</h1><p class="goal">Ти навчишся знаходити площу прямокутника й не плутати її з периметром.</p></div></div>
  <div class="lesson">
   <div class="stage card">
-   <div class="fig"><svg id="prSvg" role="img" aria-label="Прямокутник на клітинках"></svg></div>
+   <div class="fig"><svg id="prSvg" tabindex="0" role="img" aria-label="Прямокутник, складений з плиток"></svg><span class="tipc">Крути мишкою або пальцем</span></div>
    <div class="ctrl">
     <label class="sl"><span>Довжина <i>a</i></span><input type="range" id="prA" min="1" max="12" value="6"><output>6</output></label>
     <label class="sl"><span>Ширина <i>b</i></span><input type="range" id="prB" min="1" max="8" value="4"><output>4</output></label>
@@ -588,6 +588,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <p class="info" id="dgTask" style="font-weight:800"></p>
    <div class="row"><button class="btn pri" id="dgCheck">Перевірити</button><button class="btn" id="dgNext">Інше завдання</button><button class="btn" id="dgClear">Очистити</button></div>
    <div class="info" id="dgInfo" aria-live="polite"></div>
+   <div class="fig" style="min-height:240px;margin-top:12px"><svg id="dg3" tabindex="0" role="img" aria-label="Намальована фігура в 3D"></svg><span class="tipc">Твоя фігура в 3D — покрути її</span></div>
   </div>
   <div class="txt">
    <p>Квадрат — це прямокутник, у якого всі сторони рівні. Тому його площу можна знайти за формулою площі прямокутника: S = <i>a</i> · <i>a</i> = <i>a</i>².</p>
@@ -1004,13 +1005,28 @@ $('#cubeTab tbody').innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>`<tr dat
 $('#cubeTab').addEventListener('click',e=>{const r=e.target.closest('tr[data-n]');if(!r)return;const n=+r.dataset.n;if(n<=6){cb.n=n;cN.value=n;cN.nextElementSibling.textContent=n;cubeInfo();cubeV.go()}else bot.say(`${n}³ = ${fmt(n**3)}. Це забагато кубиків для малюнка, але рахується так само: ${n} · ${n} · ${n}.`,'wow')});
 
 const SUP={2:'²',3:'³'},pw=(b,p)=>b+SUP[p],pv=([b,p])=>b**p,pex=([b,p])=>Array(p).fill(b).join(' · ');
+const PAL={b:['#a9cdf5','#5b9be6','#3a76c4'],y:['#ffe48f','#f6b40e','#d99400'],r:['#f9b8a6','#ef5b3b','#c2462b'],w:['#ffffff','#e3e9f2','#c9d3e1']};
+function blocksDraw(svg,v,W,H,cells,o={}){const h=o.h||1,R=o.R||4,s=Math.min(W,H)*.44/R;
+ if(!cells.length){svg.innerHTML='';return null}
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(const c of cells){x0=Math.min(x0,c.x);x1=Math.max(x1,c.x);y0=Math.min(y0,c.y);y1=Math.max(y1,c.y);z0=Math.min(z0,c.z);z1=Math.max(z1,c.z)}
+ const cx=(x0+x1+1)/2,cy=(y0+y1+1)*h/2,cz=(z0+z1+1)/2,P=p=>{const r=rot([p[0]-cx,p[1]-cy,p[2]-cz],v);return[W/2+s*r[0],H/2-s*r[1],r[2]]};
+ const has=new Set(cells.map(c=>c.x+','+c.y+','+c.z));
+ const N=[[1,0,0,2],[-1,0,0,2],[0,1,0,0],[0,-1,0,0],[0,0,1,1],[0,0,-1,1]].filter(n=>rot(n.slice(0,3),v)[2]>1e-6);
+ const out=[];
+ for(const c of cells)for(const n of N){if(has.has((c.x+n[0])+','+(c.y+n[1])+','+(c.z+n[2])))continue;
+  const ce=[c.x+.5+n[0]/2,(c.y+.5+n[1]/2)*h,c.z+.5+n[2]/2],ax=n[0]?[[0,h/2,0],[0,0,.5]]:n[1]?[[.5,0,0],[0,0,.5]]:[[.5,0,0],[0,h/2,0]];
+  const Q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>P([ce[0]+ax[0][0]*i+ax[1][0]*j,ce[1]+ax[0][1]*i+ax[1][1]*j,ce[2]+ax[0][2]*i+ax[1][2]*j]));
+  out.push({z:Q.reduce((t,q)=>t+q[2],0)/4,q:Q,f:PAL[c.c][n[3]]})}
+ out.sort((a,b)=>a.z-b.z);
+ svg.innerHTML=out.map(f=>`<polygon points="${pts(f.q)}" fill="${f.f}" stroke="#1c2541" stroke-width="1.1" stroke-linejoin="round"/>`).join('')+(o.extra?o.extra(P):'');
+ return P}
+const lab=(P,W,H,p,t,col)=>{const q=P(p),dx=q[0]-W/2,dy=q[1]-H/2,l=Math.hypot(dx,dy)||1;return `<text x="${(q[0]+dx/l*24).toFixed(1)}" y="${(q[1]+dy/l*24+6).toFixed(1)}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="17" fill="${col||'currentColor'}">${t}</text>`};
 const sq={n:4,trap:false};
-function sqDraw(){const svg=$('#sqSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const n=sq.n,c=Math.min((W-60)/n,(H-60)/n,44),ox=(W-n*c)/2+8,oy=(H-n*c)/2+8;let o='';
- for(let i=0;i<n;i++)for(let j=0;j<n;j++){const t=sq.trap&&j<2;o+=`<rect x="${(ox+j*c).toFixed(1)}" y="${(oy+i*c).toFixed(1)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}" fill="${t?'#f6a08a':'#ffd864'}" stroke="#1c2541" stroke-width="1.5"/>`}
- o+=`<text x="${ox+n*c/2}" y="${oy-10}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="18" fill="currentColor">${n}</text><text x="${ox-12}" y="${oy+n*c/2+6}" text-anchor="end" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="18" fill="currentColor">${n}</text>`;
- svg.innerHTML=o;
- $('#sqInfo').innerHTML=`${n}² = ${n} · ${n} = <b>${n*n}</b>. У квадраті ${n} ${n<5&&n>1?'ряди':'рядів'} по ${n} клітинок.`+(sq.trap?`<br>А ${n} · 2 = <b>${2*n}</b> — це лише ${n>=2?'два червоні стовпчики':'дві клітинки'}. ${n>2?'Бачиш, наскільки менше?':n===2?'Для 2 збігається випадково: 2 · 2 = 2 + 2.':''}`:'')}
-new ResizeObserver(sqDraw).observe($('#sqSvg'));
+const sqV=viewer($('#sqSvg'),(v,W,H)=>{const n=sq.n,cells=[];for(let z=0;z<n;z++)for(let x=0;x<n;x++)cells.push({x,y:0,z,c:sq.trap&&x<2?'r':'y'});
+ blocksDraw($('#sqSvg'),v,W,H,cells,{h:.35,R:Math.max(n*.72,2.6),extra:P=>lab(P,W,H,[n/2,0,n],'a = '+n)+lab(P,W,H,[n,0,n/2],'a = '+n)})},{pitch:.75});
+function sqDraw(){sqV.go();const n=sq.n;
+ $('#sqInfo').innerHTML=`${n}² = ${n} · ${n} = <b>${n*n}</b>. У квадраті ${n} ${n<5&&n>1?'ряди':'рядів'} по ${n} плиток.`+(sq.trap?`<br>А ${n} · 2 = <b>${2*n}</b> — це лише ${n>=2?'два червоні стовпчики':'дві плитки'}. ${n>2?'Бачиш, наскільки менше?':n===2?'Для 2 збігається випадково: 2 · 2 = 2 + 2.':''}`:'')}
+sqDraw();
 bindRange('sqN',v=>{sq.n=v;sqDraw()});
 $('#sqTrap').onclick=e=>{sq.trap=!sq.trap;e.currentTarget.classList.toggle('on',sq.trap);e.currentTarget.setAttribute('aria-pressed',sq.trap);sqDraw();if(sq.trap&&sq.n>2)bot.say(`${sq.n}² = ${sq.n*sq.n}, а ${sq.n} · 2 = ${2*sq.n}. Зовсім різні числа!`,'wow')};
 
@@ -1025,14 +1041,20 @@ function balDraw(){const a=bal.ang*Math.PI/180,c=Math.cos(a),s=Math.sin(a),px=20
  const pan=(x,y,E,col)=>`<line x1="${x}" y1="${y}" x2="${x-48}" y2="${y+92}" stroke="currentColor" stroke-width="2"/><line x1="${x}" y1="${y}" x2="${x+48}" y2="${y+92}" stroke="currentColor" stroke-width="2"/><path d="M${x-62} ${y+92} Q${x} ${y+130} ${x+62} ${y+92} Z" fill="${col}" stroke="#1c2541" stroke-width="2.5"/><rect x="${x-46}" y="${y+40}" width="92" height="46" rx="10" fill="#fff" stroke="#1c2541" stroke-width="2"/><text x="${x}" y="${y+73}" text-anchor="middle" ${F} font-size="26" fill="#1c2541">${pw(...E)}</text><text x="${x}" y="${y+152}" text-anchor="middle" ${F} font-size="22" fill="currentColor">${bal.shown?'= '+fmt(pv(E)):'= ?'}</text>`;
  $('#balSvg').innerHTML=`<path d="M150 312 L250 312 L228 292 L172 292Z" fill="#8a6d4a"/><rect x="194" y="${py}" width="12" height="216" fill="#a5835a"/>${pan(L[0],L[1],bal.l,'#8fbcf0')}${pan(R[0],R[1],bal.r,'#f6a08a')}<line x1="${L[0].toFixed(1)}" y1="${L[1].toFixed(1)}" x2="${R[0].toFixed(1)}" y2="${R[1].toFixed(1)}" stroke="#1c2541" stroke-width="8" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="11" fill="#f6b40e" stroke="#1c2541" stroke-width="2.5"/>`}
 function balAnim(){cancelAnimationFrame(bal.raf);if(reduce){bal.ang=bal.tgt;balDraw();return}const st=()=>{bal.ang+=(bal.tgt-bal.ang)*.12;if(Math.abs(bal.tgt-bal.ang)<.15)bal.ang=bal.tgt;balDraw();if(bal.ang!==bal.tgt)bal.raf=requestAnimationFrame(st)};st()}
-function balRead(){const cl=v=>Math.max(1,Math.min(100,parseInt(v,10)||1));bal.l=[cl($('#bl').value),+$('#blp').value];bal.r=[cl($('#brr').value),+$('#brp').value];bal.shown=false;bal.tgt=0;balAnim();$('#balInfo').textContent='Як думаєш, що важче? Обери відповідь.'}
+function balRead(){const cl=v=>Math.max(1,Math.min(100,parseInt(v,10)||1));bal.l=[cl($('#bl').value),+$('#blp').value];bal.r=[cl($('#brr').value),+$('#brp').value];bal.shown=false;bal.tgt=0;balAnim();$('#balInfo').textContent='Як думаєш, що важче? Обери відповідь.';bal3V.go()}
 ['bl','blp','brr','brp'].forEach(id=>$('#'+id).addEventListener('change',balRead));
 $('#balNew').onclick=()=>{let A,B;do{A=[rnd(1,10),pick([2,3])];B=[rnd(1,10),pick([2,3])]}while(A[0]===B[0]&&A[1]===B[1]);$('#bl').value=A[0];$('#blp').value=A[1];$('#brr').value=B[0];$('#brp').value=B[1];balRead()};
-$$('.pred').forEach(b=>b.onclick=()=>{balRead();const L=pv(bal.l),R=pv(bal.r),truth=L>R?'l':L<R?'r':'eq';bal.shown=true;bal.tgt=truth==='l'?-12:truth==='r'?12:0;balAnim();
+$$('.pred').forEach(b=>b.onclick=()=>{balRead();const L=pv(bal.l),R=pv(bal.r),truth=L>R?'l':L<R?'r':'eq';bal.shown=true;bal.tgt=truth==='l'?-12:truth==='r'?12:0;balAnim();bal3V.go();
  const ok=b.dataset.p===truth,sign=L>R?'>':L<R?'<':'=';
  $('#balInfo').innerHTML=`${ok?'<b style="color:var(--ok)">Так!</b>':'<b style="color:var(--bad)">Ні.</b>'} ${pw(...bal.l)} = ${pex(bal.l)} = ${fmt(L)}; ${pw(...bal.r)} = ${pex(bal.r)} = ${fmt(R)}. Отже, <b>${pw(...bal.l)} ${sign} ${pw(...bal.r)}</b>.`;
  bot.say(ok?pick(PRAISE):'Не вгадуй — спочатку обчисли обидва вирази!',ok?'happy':'think')});
 balDraw();
+const bal3V=viewer($('#bal3'),(v,W,H)=>{const svg=$('#bal3'),cap=$('#bal3c');
+ if(!bal.shown){svg.innerHTML='';cap.textContent='Спочатку вгадай на терезах — тоді покажу обидва вирази кубиками.';return}
+ const[A,p]=bal.l,[B,q]=bal.r;if(A>8||B>8){svg.innerHTML='';cap.textContent='Числа завеликі для малюнка з кубиків — спробуй до 8.';return}
+ const cells=[];const put=(n,e,dx,c)=>{for(let y=0;y<(e===3?n:1);y++)for(let z=0;z<n;z++)for(let x=0;x<n;x++)cells.push({x:x+dx,y,z,c})};
+ put(A,p,0,'b');put(B,q,A+2,'r');
+ blocksDraw(svg,v,W,H,cells,{R:Math.max((A+B+2)*.5,3.2)});cap.textContent=`Ліворуч ${pw(A,p)} = ${fmt(A**p)} кубиків (сині), праворуч ${pw(B,q)} = ${fmt(B**q)} кубиків (червоні).`},{pitch:.55});
 
 $('#t38 tbody').innerHTML=`<tr><th><i>a</i></th>${[1,2,3,4,5,6,7,8,9].map(a=>`<th data-a="${a}">${a}</th>`).join('')}</tr><tr><th><i>a</i>²</th>${[1,2,3,4,5,6,7,8,9].map(a=>`<td data-a="${a}" data-p="2">${a*a}</td>`).join('')}</tr><tr><th><i>a</i>³</th>${[1,2,3,4,5,6,7,8,9].map(a=>`<td data-a="${a}" data-p="3">${a**3}</td>`).join('')}</tr>`;
 $('#t38').addEventListener('click',e=>{const c=e.target.closest('[data-a]');if(!c)return;const a=+c.dataset.a,p=+c.dataset.p||0;
@@ -1076,16 +1098,14 @@ $('#ordReset').onclick=()=>ordStart(ordS.i);
 ordStart(0);
 
 const pr={a:6,b:4,fill:-1,per:false,timer:0};
-function prDraw(){const svg=$('#prSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const{a,b}=pr,c=Math.min((W-70)/a,(H-60)/b,42),ox=(W-a*c)/2+10,oy=(H-b*c)/2;let o='';
- for(let i=0;i<b;i++)for(let j=0;j<a;j++){const k=i*a+j,on=pr.fill<0||k<pr.fill;o+=`<rect x="${(ox+j*c).toFixed(1)}" y="${(oy+i*c).toFixed(1)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}" fill="${on?'#9cc4f2':'#ffffff'}" stroke="#1c2541" stroke-opacity=".45"/>`;
-  if(pr.fill>=0&&k<pr.fill&&c>=22)o+=`<text x="${(ox+j*c+c/2).toFixed(1)}" y="${(oy+i*c+c/2+5).toFixed(1)}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="700" font-size="${Math.min(14,c/2.4).toFixed(0)}" fill="#1c2541">${k+1}</text>`}
- o+=`<rect x="${ox}" y="${oy}" width="${a*c}" height="${b*c}" fill="none" stroke="${pr.per?'#ef5b3b':'#1c2541'}" stroke-width="${pr.per?5:2.5}"/>`;
- const F='font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="17" fill="currentColor"';
- o+=`<text x="${ox+a*c/2}" y="${oy+b*c+24}" text-anchor="middle" ${F}>a = ${a} см</text><text transform="translate(${ox-12} ${oy+b*c/2}) rotate(-90)" text-anchor="middle" ${F}>b = ${b} см</text>`;
- svg.innerHTML=o;
- const done=pr.fill<0||pr.fill>=a*b;
- $('#prInfo').innerHTML=(done?`S = <i>a</i> · <i>b</i> = ${a} · ${b} = <b>${a*b} см²</b> — стільки квадратиків по 1 см² уміщується.`:`Рахуємо клітинки: <b>${pr.fill}</b>…`)+(pr.per?`<br><span style="color:var(--red);font-weight:800">P = 2 · (${a} + ${b}) = ${2*(a+b)} см</span> — довжина червоної рамки.`:'')}
-new ResizeObserver(prDraw).observe($('#prSvg'));
+const prV=viewer($('#prSvg'),(v,W,H)=>{const{a,b}=pr,cells=[];for(let z=0;z<b;z++)for(let x=0;x<a;x++){const k=z*a+x;cells.push({x,y:0,z,c:pr.fill<0||k<pr.fill?'b':'w'})}
+ const h=.35;blocksDraw($('#prSvg'),v,W,H,cells,{h,R:Math.max(Math.hypot(a,b)*.55,2.6),extra:P=>{let o='';
+  if(pr.per){const c=[[0,h,0],[a,h,0],[a,h,b],[0,h,b]].map(P);o+=`<polygon points="${pts(c)}" fill="none" stroke="#ef5b3b" stroke-width="5" stroke-linejoin="round"/>`}
+  if(pr.fill>0&&a*b<=48)for(let k=0;k<Math.min(pr.fill,a*b);k++){const q=P([k%a+.5,h,Math.floor(k/a)+.5]);o+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+5).toFixed(1)}" text-anchor="middle" font-family="Rubik,Nunito,Arial,sans-serif" font-weight="800" font-size="13" fill="#1c2541">${k+1}</text>`}
+  return o+lab(P,W,H,[a/2,0,b],`a = ${a} см`)+lab(P,W,H,[a,0,b/2],`b = ${b} см`)}})},{pitch:.8});
+function prDraw(){prV.go();const{a,b}=pr,done=pr.fill<0||pr.fill>=a*b;
+ $('#prInfo').innerHTML=(done?`S = <i>a</i> · <i>b</i> = ${a} · ${b} = <b>${a*b} см²</b> — стільки плиток по 1 см² уміщується.`:`Рахуємо плитки: <b>${pr.fill}</b>…`)+(pr.per?`<br><span style="color:var(--red);font-weight:800">P = 2 · (${a} + ${b}) = ${2*(a+b)} см</span> — довжина червоної рамки.`:'')}
+prDraw();
 bindRange('prA',v=>{clearInterval(pr.timer);pr.a=v;pr.fill=-1;prDraw()});bindRange('prB',v=>{clearInterval(pr.timer);pr.b=v;pr.fill=-1;prDraw()});
 $('#prCount').onclick=()=>{clearInterval(pr.timer);pr.fill=0;const N=pr.a*pr.b,step=Math.max(1,Math.ceil(N/40));
  if(reduce){pr.fill=-1;prDraw();return}
@@ -1093,6 +1113,9 @@ $('#prCount').onclick=()=>{clearInterval(pr.timer);pr.fill=0;const N=pr.a*pr.b,s
 $('#prPer').onclick=e=>{pr.per=!pr.per;e.currentTarget.classList.toggle('on',pr.per);e.currentTarget.setAttribute('aria-pressed',pr.per);prDraw()};
 
 const dg={W:10,H:8,cells:new Set(),ch:0,paint:null};
+const dg3V=viewer($('#dg3'),(v,W,H)=>{const cells=[...dg.cells].map(k=>{const[x,z]=k.split(',').map(Number);return{x,y:0,z,c:'y'}});
+ if(!cells.length){$('#dg3').innerHTML='';return}let x0=99,x1=0,z0=99,z1=0;cells.forEach(c=>{x0=Math.min(x0,c.x);x1=Math.max(x1,c.x);z0=Math.min(z0,c.z);z1=Math.max(z1,c.z)});
+ blocksDraw($('#dg3'),v,W,H,cells,{h:.35,R:Math.max(Math.hypot(x1-x0+1,z1-z0+1)*.55,2.4)})},{pitch:.8});
 const DGT=[
  {t:'Намалюй прямокутник площею 12 см².',ok:(s,r)=>r&&s.size===12},
  {t:'Намалюй квадрат площею 16 см².',ok:(s,r)=>r&&r.w===r.h&&s.size===16},
@@ -1106,7 +1129,7 @@ function dgGeom(){const svg=$('#dgSvg'),W=svg.clientWidth,H=svg.clientHeight,c=M
 function dgDraw(){const svg=$('#dgSvg');if(!svg.clientWidth)return;const{c,ox,oy}=dgGeom();let o='';
  for(let y=0;y<dg.H;y++)for(let x=0;x<dg.W;x++){const on=dg.cells.has(x+','+y);o+=`<rect x="${(ox+x*c).toFixed(1)}" y="${(oy+y*c).toFixed(1)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}" fill="${on?'#ffd864':'#ffffff'}" stroke="#2f7fd8" stroke-opacity="${on?.9:.35}"/>`}
  svg.innerHTML=o;const s=dg.cells,r=dgRect(s);
- $('#dgInfo').innerHTML=s.size?`Зафарбовано клітинок: <b>${s.size}</b>, отже площа — <b>${s.size} см²</b>.`+(r?`<br>Це ${r.w===r.h?'квадрат':'прямокутник'} ${r.w} × ${r.h}: S = ${r.w} · ${r.h} = ${s.size} см², P = 2 · (${r.w} + ${r.h}) = ${2*(r.w+r.h)} см.`:''):'Поки що порожньо. Зафарбуй клітинки!'}
+ dg3V.go();$('#dgInfo').innerHTML=s.size?`Зафарбовано клітинок: <b>${s.size}</b>, отже площа — <b>${s.size} см²</b>.`+(r?`<br>Це ${r.w===r.h?'квадрат':'прямокутник'} ${r.w} × ${r.h}: S = ${r.w} · ${r.h} = ${s.size} см², P = 2 · (${r.w} + ${r.h}) = ${2*(r.w+r.h)} см.`:''):'Поки що порожньо. Зафарбуй клітинки!'}
 function dgCell(e){const svg=$('#dgSvg'),b=svg.getBoundingClientRect(),{c,ox,oy}=dgGeom(),x=Math.floor((e.clientX-b.left-ox)/c),y=Math.floor((e.clientY-b.top-oy)/c);return x>=0&&y>=0&&x<dg.W&&y<dg.H?x+','+y:null}
 $('#dgSvg').addEventListener('pointerdown',e=>{const k=dgCell(e);if(!k)return;dg.paint=!dg.cells.has(k);dg.paint?dg.cells.add(k):dg.cells.delete(k);try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}dgDraw()});
 $('#dgSvg').addEventListener('pointermove',e=>{if(dg.paint===null)return;const k=dgCell(e);if(!k)return;if(dg.paint)dg.cells.add(k);else dg.cells.delete(k);dgDraw()});
